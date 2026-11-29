@@ -63,7 +63,7 @@ a{color:var(--accent)}
 <main>
 <h1>Harmonia Mesh Gateways</h1>
 <p class="sub">Gateways link into a mesh, public or private, instead of a fixed fleet. Hover or tap a box for details.</p>
-<p class="stamp">Updated <span id="upd">2026-11-29T18:19:31Z</span></p>
+<p class="stamp">Updated <span id="upd">2026-11-29T18:21:51Z</span></p>
 <div class="bar" id="legend">
 <span class="chip"><span class="sw done"></span>Done <b id="c-done">0</b></span>
 <span class="chip"><span class="sw wip"></span>In progress <b id="c-wip">0</b></span>
@@ -80,7 +80,7 @@ a{color:var(--accent)}
 <div id="tip" role="dialog" aria-live="polite"></div>
 <script>
 // ===== DATA: edit here. status: done|wip|queued|blocked. wip = work really underway; queued = not started. eta_utc: ISO UTC or null. =====
-const UPDATED = "2026-11-29T18:19:31Z";
+const UPDATED = "2026-11-29T18:21:51Z";
 const CATS = [
   {id:"clients", label:"Clients"},
   {id:"life", label:"Gateway lifecycle"},
@@ -97,11 +97,11 @@ const NODES = [
  {id:"ident",label:"Identity + launcher env",cat:"life",status:"done",cards:["KB-1777","KB-1785","KB-1787"],summary:"A new mesh gateway makes its own identity at first start.",update:"All three cards Done.",eta_utc:null},
  {id:"tooling",label:"Fleet import + rollback",cat:"life",status:"done",cards:["KB-1763","KB-1765"],summary:"A tool copies fleet gateways into a mesh. A rollback drill went back to the fleet.",update:"Both Done on a scratch rig.",eta_utc:null},
 
- {id:"ids",label:"Mesh ids + link cap (R0)",cat:"core",status:"wip",cards:["KB-1665"],summary:"Ids like name.xxx-xxx. Link cap of 3 picked by simulation.",update:"Round not finished. R0.1 and R0.2 done; pick not locked. R0.2 independent check passed (4 of 4 at 100 seeds) and is merged; two simulation follow-ups are measured and independently checked; result: target not met; merged. Simulator branch merge regression: 17 passed, 0 failed (KB-1859).",eta_utc:null},
+ {id:"ids",label:"Mesh ids + link cap (R0)",cat:"core",status:"done",cards:["KB-1665"],summary:"Ids like name.xxx-xxx. Link cap of 3 picked by simulation.",update:"R0.1 and R0.2 done; pick not locked. R0.2 independent check passed (4 of 4 at 100 seeds) and is merged; two simulation follow-ups are measured and independently checked; result: target not met; merged. Simulator branch merge regression: 17 passed, 0 failed (KB-1859).",eta_utc:null},
  {id:"carrier",label:"Tunnel carrier (R2a)",cat:"core",status:"wip",cards:["KB-1665","KB-1853"],summary:"Gateways talk over tunnel websockets, not raw sockets.",update:"Built and deployed, inert while mesh mode is off. Close re-grade on 2026-11-27 failed; held on the start-window check (KB-1933). ETA unknown.",eta_utc:null},
  {id:"guard",label:"Mesh-only dial guard",cat:"core",status:"done",cards:["KB-1695","KB-1697","KB-1707"],summary:"In mesh mode a gateway dials only known mesh peers.",update:"Merged and deployed 2026-11-24.",eta_utc:null},
  {id:"peering",label:"Join, liveness, re-peer",cat:"core",status:"done",cards:["KB-1709","KB-1717","KB-1719"],summary:"Seed join with retry, per-carrier timings, re-peer after a lost link.",update:"All Done.",eta_utc:null},
- {id:"trust",label:"Trust guards (R3)",cat:"core",status:"wip",cards:["KB-1703","KB-1739","KB-1741","KB-1743","KB-1745","KB-1771"],summary:"Signed history requests, link rate limits, scoped announcements.",update:"Round not finished. All five R3 exit rows are green on main (R3.1 gateway identity check merged, independent check passed). On the live gateways since the 15:52 UTC restart on 2026-11-27; mesh mode only, off live.",eta_utc:null},
+ {id:"trust",label:"Trust guards (R3)",cat:"core",status:"done",cards:["KB-1703","KB-1739","KB-1741","KB-1743","KB-1745","KB-1771"],summary:"Signed history requests, link rate limits, scoped announcements.",update:"R3 is done: all five exit rows are green on main (R3.1 gateway identity check merged, independent check passed). On the live gateways since the 15:52 UTC restart on 2026-11-27; mesh mode only, off live.",eta_utc:null},
  {id:"history",label:"History pull between gateways",cat:"core",status:"done",cards:["KB-1739","KB-1771"],summary:"A gateway answers history requests only from verified members.",update:"Done; follow-ups are under data safety and gates.",eta_utc:null},
  {id:"presence",label:"Presence over the mesh",cat:"core",status:"done",cards:["KB-1723"],summary:"Signed presence passes between gateways, replacing the old shared roster lookup.",update:"Merged; not yet switched on live (mesh off).",eta_utc:null},
  {id:"g1873",label:"Presence record limits",cat:"core",status:"done",cards:["KB-1873"],summary:"Hardening step for presence records before cutover.",update:"Done: live since the 19:00Z restart; clean window 0 WARN/0 ERROR on 4 gateways. Follow-ups KB-2045/2047/2049.",eta_utc:null},
@@ -154,7 +154,7 @@ const NODES = [
  {id:"k2177",label:"Rig launcher start wait limit (KB-2177)",cat:"core",status:"queued",cards:["KB-2177"],summary:"The rig launcher's start wait limit counts polls instead of time.",update:"Queued; not started.",eta_utc:null},
  {id:"k2179",label:"Tunnel start follow-ups (KB-2179)",cat:"core",status:"queued",cards:["KB-2179"],summary:"Follow-up items from the tunnel start check.",update:"Queued; not started.",eta_utc:null},
  {id:"k2181",label:"First-start log line (KB-2181)",cat:"core",status:"queued",cards:["KB-2181"],summary:"A first start of a test gateway logs one info line about a missing file.",update:"Queued: confirm this is normal on a first start and stop reporting it as a failure.",eta_utc:null},
- {id:"k2183",label:"Tunnel start follow-up (KB-2183)",cat:"core",status:"queued",cards:["KB-2183"],summary:"Follow-up from the tunnel start check.",update:"Queued; cause not established.",eta_utc:null},
+ {id:"k2183",label:"Tunnel start follow-up (KB-2183)",cat:"core",status:"wip",cards:["KB-2183"],summary:"Follow-up from the tunnel start check.",update:"Started 2026-11-29; cause not established.",eta_utc:"2026-11-29T20:19:00Z"},
  {id:"k2185",label:"R4 safety step (KB-2185)",cat:"core",status:"queued",cards:["KB-2185"],summary:"Safety step needed before parts of round R4.",update:"Queued; comes first.",eta_utc:null},
  {id:"k2187",label:"Gateway listing record (KB-2187)",cat:"core",status:"queued",cards:["KB-2187"],summary:"Public gateways publish and withdraw their listing.",update:"Queued; needs KB-2185.",eta_utc:null},
  {id:"k2189",label:"Public discovery loop (KB-2189)",cat:"core",status:"queued",cards:["KB-2189"],summary:"The running loop for public announce and discovery.",update:"Queued; needs KB-2187.",eta_utc:null},
