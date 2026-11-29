@@ -63,7 +63,7 @@ a{color:var(--accent)}
 <main>
 <h1>Harmonia Mesh Gateways</h1>
 <p class="sub">Gateways link into a mesh, public or private, instead of a fixed fleet. Hover or tap a box for details.</p>
-<p class="stamp">Updated <span id="upd">2026-11-29T23:36:34Z</span></p>
+<p class="stamp">Updated <span id="upd">2026-11-29T23:40:21Z</span></p>
 <div class="bar" id="legend">
 <span class="chip"><span class="sw done"></span>Done <b id="c-done">0</b></span>
 <span class="chip"><span class="sw wip"></span>In progress <b id="c-wip">0</b></span>
@@ -80,7 +80,7 @@ a{color:var(--accent)}
 <div id="tip" role="dialog" aria-live="polite"></div>
 <script>
 // ===== DATA: edit here. status: done|wip|queued|blocked. wip = work really underway; queued = not started. eta_utc: ISO UTC or null. =====
-const UPDATED = "2026-11-29T23:36:34Z";
+const UPDATED = "2026-11-29T23:40:21Z";
 const CATS = [
   {id:"clients", label:"Clients"},
   {id:"life", label:"Gateway lifecycle"},
@@ -225,9 +225,12 @@ const NODES = [
  {id:"k2201",label:"Release tools without fleet file (KB-2201)",cat:"r7",status:"queued",cards:["KB-2201"],summary:"Deploy and announce tools work without the fleet file.",update:"Queued; part of R7.",eta_utc:null},
 
  {id:"g1779",label:"Sign-in settings test (KB-1779)",cat:"gates",status:"wip",cards:["KB-1779"],summary:"Scratch mesh test of the sign-in settings.",update:"Scratch drill passed an independent check and is merged into main. The real browser tab leg is not verified yet.",eta_utc:null},
- {id:"k2231",label:"Mesh start hardening (KB-2231)",cat:"gates",status:"wip",cards:["KB-2231"],summary:"Hardening step found in the KB-1779 drill; needed before cutover.",update:"Implemented; independent check running.",eta_utc:null},
+ {id:"k2231",label:"Mesh start hardening (KB-2231)",cat:"gates",status:"wip",cards:["KB-2231"],summary:"Hardening step found in the KB-1779 drill; needed before cutover.",update:"Independent check passed; waiting to merge.",eta_utc:null},
  {id:"k2233",label:"Mesh-aware tools (KB-2233)",cat:"gates",status:"queued",cards:["KB-2233"],summary:"Reload and agent tools learn to work with mesh gateways.",update:"Queued; not started.",eta_utc:null},
  {id:"k2235",label:"Drill follow-ups (KB-2235)",cat:"gates",status:"queued",cards:["KB-2235"],summary:"Stricter checks for the KB-1779 drill.",update:"Queued; not started.",eta_utc:null},
+ {id:"k2241",label:"Mesh launch settings follow-up (KB-2241)",cat:"gates",status:"queued",cards:["KB-2241"],summary:"Follow-up step for mesh launch settings.",update:"Queued; not started.",eta_utc:null},
+ {id:"k2243",label:"Mode settings handling (KB-2243)",cat:"gates",status:"queued",cards:["KB-2243"],summary:"Stricter handling of mesh mode settings.",update:"Queued; not started.",eta_utc:null},
+ {id:"k2245",label:"Mesh restart tooling (KB-2245)",cat:"gates",status:"queued",cards:["KB-2245"],summary:"Tooling to restart mesh gateways.",update:"Queued; not started.",eta_utc:null},
  {id:"g1803",label:"Link limits sizing",cat:"gates",status:"wip",cards:["KB-1803"],summary:"Size gateway-to-gateway limits against real traffic.",update:"Merged after an independent check; Done waits for the live restart check.",eta_utc:null},
  {id:"k2213",label:"Link limit follow-up (KB-2213)",cat:"gates",status:"queued",cards:["KB-2213"],summary:"Further sizing of gateway link limits before cutover.",update:"Queued.",eta_utc:null},
  {id:"k2215",label:"Link admission follow-up (KB-2215)",cat:"gates",status:"queued",cards:["KB-2215"],summary:"Hardening step for gateway links.",update:"Queued.",eta_utc:null},
@@ -274,6 +277,7 @@ const EDGES = [
  ["k2135","k2217"],["k2135","k2219"],["k2107","k2219"],["g1803","k2213"],["g1803","k2215"],["k2213","ucut"],
  ["k2161","k2173"],["k2127","k2223"],["k2141","k2223"],["k2127","k2225"],["k2175","k2227"],
  ["k2217","k2229"],["g1779","k2231"],["k2231","ucut"],["g1779","k2233"],["g1779","k2235"],["k2183","k2237"],["k2173","k2239"],
+ ["k2231","k2241"],["k2231","k2243"],["k2233","k2245"],
  ["ucut","udel"],["udel","usoak"]
 ];
 // ===== END DATA =====
