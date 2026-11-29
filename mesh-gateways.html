@@ -63,7 +63,7 @@ a{color:var(--accent)}
 <main>
 <h1>Harmonia Mesh Gateways</h1>
 <p class="sub">Gateways link into a mesh, public or private, instead of a fixed fleet. Hover or tap a box for details.</p>
-<p class="stamp">Updated <span id="upd">2026-11-29T22:39:52Z</span></p>
+<p class="stamp">Updated <span id="upd">2026-11-29T23:15:58Z</span></p>
 <div class="bar" id="legend">
 <span class="chip"><span class="sw done"></span>Done <b id="c-done">0</b></span>
 <span class="chip"><span class="sw wip"></span>In progress <b id="c-wip">0</b></span>
@@ -80,7 +80,7 @@ a{color:var(--accent)}
 <div id="tip" role="dialog" aria-live="polite"></div>
 <script>
 // ===== DATA: edit here. status: done|wip|queued|blocked. wip = work really underway; queued = not started. eta_utc: ISO UTC or null. =====
-const UPDATED = "2026-11-29T22:39:52Z";
+const UPDATED = "2026-11-29T23:15:58Z";
 const CATS = [
   {id:"clients", label:"Clients"},
   {id:"life", label:"Gateway lifecycle"},
@@ -138,7 +138,8 @@ const NODES = [
  {id:"k2153",label:"Test start under load (KB-2153)",cat:"core",status:"queued",cards:["KB-2153"],summary:"A test of interrupting a test start fails now and then under heavy load.",update:"Queued; fix not done. The swallowed signal is reproduced: an independent check got it 5 of 5 in a short window during start, while the control delivered 5 of 5. Round 6 recorded 1 swallowed signal in 440 live sends. Delay or loss causes of the other cases are still open.",eta_utc:null},
  {id:"k2127",label:"Unsteady security test (KB-2127)",cat:"core",status:"wip",cards:["KB-2127"],summary:"A security test does not give a steady result.",update:"Merged after an independent check; Done waits for the live restart check. Test-only change.",eta_utc:null},
  {id:"k2135",label:"Edge-case hardening (KB-2135)",cat:"core",status:"wip",cards:["KB-2135"],summary:"Hardening of an edge case found by an independent check.",update:"Merged after an independent check; Done waits for the live restart check.",eta_utc:null},
- {id:"k2217",label:"Follow-up hardening (KB-2217)",cat:"core",status:"wip",cards:["KB-2217"],summary:"Hardening step found while checking KB-2135.",update:"Independent check passed; merge running.",eta_utc:null},
+ {id:"k2217",label:"Follow-up hardening (KB-2217)",cat:"core",status:"wip",cards:["KB-2217"],summary:"Hardening step found while checking KB-2135.",update:"Merged; Done waits for the live restart check.",eta_utc:null},
+ {id:"k2229",label:"Unsteady mesh test (KB-2229)",cat:"core",status:"queued",cards:["KB-2229"],summary:"A mesh test failed once in a full run under load.",update:"Queued; not started.",eta_utc:null},
  {id:"k2219",label:"Follow-up check (KB-2219)",cat:"core",status:"queued",cards:["KB-2219"],summary:"Follow-up check from KB-2135.",update:"Queued; test comes first.",eta_utc:null},
  {id:"k2223",label:"Stronger link tests (KB-2223)",cat:"core",status:"queued",cards:["KB-2223"],summary:"Make two gateway link tests stricter.",update:"Queued; not started.",eta_utc:null},
  {id:"k2225",label:"Test isolation (KB-2225)",cat:"core",status:"queued",cards:["KB-2225"],summary:"Move the remaining network tests to an isolated setup.",update:"Queued; not started.",eta_utc:null},
@@ -155,12 +156,14 @@ const NODES = [
  {id:"k2165",label:"Test launcher checks (KB-2165)",cat:"core",status:"done",cards:["KB-2165"],summary:"More test coverage for the test gateway launcher.",update:"Done after a clean live start on 2026-11-29 (0 warnings, 0 errors). A test for each of these checks passed an independent check.",eta_utc:null},
  {id:"k2167",label:"Test launcher cleanup (KB-2167)",cat:"core",status:"queued",cards:["KB-2167"],summary:"Cleanup of test gateway start messages and tests.",update:"Queued; not started.",eta_utc:null},
  {id:"k2171",label:"Test result counting (KB-2171)",cat:"core",status:"queued",cards:["KB-2171"],summary:"A mistyped test name must count as a failure in the test launcher tools.",update:"Queued; not started.",eta_utc:null},
- {id:"k2173",label:"Unsteady server test (KB-2173)",cat:"core",status:"wip",cards:["KB-2173"],summary:"A server test failed once in a full run.",update:"Started.",eta_utc:null},
+ {id:"k2173",label:"Unsteady server test (KB-2173)",cat:"core",status:"wip",cards:["KB-2173"],summary:"A server test failed once in a full run.",update:"First test-only fix did not pass the independent check; second fix round running.",eta_utc:null},
+ {id:"k2239",label:"More port tests (KB-2239)",cat:"core",status:"queued",cards:["KB-2239"],summary:"Two more server tests with the same timing gap.",update:"Queued; not started.",eta_utc:null},
  {id:"k2177",label:"Rig launcher start wait limit (KB-2177)",cat:"core",status:"queued",cards:["KB-2177"],summary:"The rig launcher's start wait limit counts polls instead of time.",update:"Queued; not started.",eta_utc:null},
  {id:"k2179",label:"Tunnel start follow-ups (KB-2179)",cat:"core",status:"queued",cards:["KB-2179"],summary:"Follow-up items from the tunnel start check.",update:"Queued; not started.",eta_utc:null},
  {id:"k2227",label:"Tunnel start test under load (KB-2227)",cat:"core",status:"queued",cards:["KB-2227"],summary:"A server test fails under heavy load.",update:"Queued; not started.",eta_utc:null},
  {id:"k2181",label:"First-start log line (KB-2181)",cat:"core",status:"queued",cards:["KB-2181"],summary:"A first start of a test gateway logs one info line about a missing file.",update:"Queued: confirm this is normal on a first start and stop reporting it as a failure.",eta_utc:null},
- {id:"k2183",label:"Tunnel start follow-up (KB-2183)",cat:"core",status:"wip",cards:["KB-2183"],summary:"Follow-up from the tunnel start check.",update:"A fix round is done; the independent check is running again.",eta_utc:null},
+ {id:"k2183",label:"Tunnel start follow-up (KB-2183)",cat:"core",status:"wip",cards:["KB-2183"],summary:"Follow-up from the tunnel start check.",update:"Fix round 4 running; the last independent check asked for more tests.",eta_utc:null},
+ {id:"k2237",label:"Tunnel follow-up (KB-2237)",cat:"core",status:"queued",cards:["KB-2237"],summary:"Follow-up found in the KB-2183 check.",update:"Queued; not started.",eta_utc:null},
  {id:"k2185",label:"R4 safety step (KB-2185)",cat:"core",status:"queued",cards:["KB-2185"],summary:"Safety step needed before parts of round R4.",update:"Queued; comes first.",eta_utc:null},
  {id:"k2187",label:"Gateway listing record (KB-2187)",cat:"core",status:"queued",cards:["KB-2187"],summary:"Public gateways publish and withdraw their listing.",update:"Queued; needs KB-2185.",eta_utc:null},
  {id:"k2189",label:"Public discovery loop (KB-2189)",cat:"core",status:"queued",cards:["KB-2189"],summary:"The running loop for public announce and discovery.",update:"Queued; needs KB-2187.",eta_utc:null},
@@ -221,7 +224,10 @@ const NODES = [
  {id:"b1693",label:"Fleet-to-mesh hygiene",cat:"r7",status:"queued",cards:["KB-1693"],summary:"Docs and readback steps stop naming only fleet slot files.",update:"Queued.",eta_utc:null},
  {id:"k2201",label:"Release tools without fleet file (KB-2201)",cat:"r7",status:"queued",cards:["KB-2201"],summary:"Deploy and announce tools work without the fleet file.",update:"Queued; part of R7.",eta_utc:null},
 
- {id:"g1779",label:"Sign-in settings test (KB-1779)",cat:"gates",status:"wip",cards:["KB-1779"],summary:"Scratch mesh test of the sign-in settings.",update:"Started.",eta_utc:null},
+ {id:"g1779",label:"Sign-in settings test (KB-1779)",cat:"gates",status:"wip",cards:["KB-1779"],summary:"Scratch mesh test of the sign-in settings.",update:"Scratch drill passed an independent check; merge running. The browser tab leg is not checked yet.",eta_utc:null},
+ {id:"k2231",label:"Mesh start hardening (KB-2231)",cat:"gates",status:"queued",cards:["KB-2231"],summary:"Hardening step found in the KB-1779 drill; needed before cutover.",update:"Queued; needed before cutover.",eta_utc:null},
+ {id:"k2233",label:"Mesh-aware tools (KB-2233)",cat:"gates",status:"queued",cards:["KB-2233"],summary:"Reload and agent tools learn to work with mesh gateways.",update:"Queued; not started.",eta_utc:null},
+ {id:"k2235",label:"Drill follow-ups (KB-2235)",cat:"gates",status:"queued",cards:["KB-2235"],summary:"Stricter checks for the KB-1779 drill.",update:"Queued; not started.",eta_utc:null},
  {id:"g1803",label:"Link limits sizing",cat:"gates",status:"wip",cards:["KB-1803"],summary:"Size gateway-to-gateway limits against real traffic.",update:"Merged after an independent check; Done waits for the live restart check.",eta_utc:null},
  {id:"k2213",label:"Link limit follow-up (KB-2213)",cat:"gates",status:"queued",cards:["KB-2213"],summary:"Further sizing of gateway link limits before cutover.",update:"Queued.",eta_utc:null},
  {id:"k2215",label:"Link admission follow-up (KB-2215)",cat:"gates",status:"queued",cards:["KB-2215"],summary:"Hardening step for gateway links.",update:"Queued.",eta_utc:null},
@@ -267,6 +273,7 @@ const EDGES = [
  ["k2185","k2187"],["k2187","k2189"],["k2189","r4"],["k2191","r4"],["k2193","r4"],["k2195","r4"],["k2197","r4"],["k2199","r4"],["g1809","k2207"],["g1809","k2209"],["g1809","k2211"],["tooling","k2205"],["k2201","ucut"],["k2203","ucut"],["k2205","ucut"],["k2207","ucut"],["k2209","ucut"],
  ["k2135","k2217"],["k2135","k2219"],["k2107","k2219"],["g1803","k2213"],["g1803","k2215"],["k2213","ucut"],
  ["k2161","k2173"],["k2127","k2223"],["k2141","k2223"],["k2127","k2225"],["k2175","k2227"],
+ ["k2217","k2229"],["g1779","k2231"],["k2231","ucut"],["g1779","k2233"],["g1779","k2235"],["k2183","k2237"],["k2173","k2239"],
  ["ucut","udel"],["udel","usoak"]
 ];
 // ===== END DATA =====
