@@ -63,7 +63,7 @@ a{color:var(--accent)}
 <main>
 <h1>Harmonia Mesh Gateways</h1>
 <p class="sub">Gateways link into a mesh, public or private, instead of a fixed fleet. Hover or tap a box for details.</p>
-<p class="stamp">Updated <span id="upd">2026-11-29T16:12:28Z</span></p>
+<p class="stamp">Updated <span id="upd">2026-11-29T16:58:15Z</span></p>
 <div class="bar" id="legend">
 <span class="chip"><span class="sw done"></span>Done <b id="c-done">0</b></span>
 <span class="chip"><span class="sw wip"></span>In progress <b id="c-wip">0</b></span>
@@ -80,7 +80,7 @@ a{color:var(--accent)}
 <div id="tip" role="dialog" aria-live="polite"></div>
 <script>
 // ===== DATA: edit here. status: done|wip|queued|blocked. wip = work really underway; queued = not started. eta_utc: ISO UTC or null. =====
-const UPDATED = "2026-11-29T16:12:28Z";
+const UPDATED = "2026-11-29T16:58:15Z";
 const CATS = [
   {id:"clients", label:"Clients"},
   {id:"life", label:"Gateway lifecycle"},
@@ -115,7 +115,7 @@ const NODES = [
  {id:"k2093",label:"Warning-free scratch gateway start (KB-2093)",cat:"core",status:"blocked",cards:["KB-2093"],summary:"Test gateways need a supported isolated start that logs no errors or warnings.",update:"Blocked: code merged and checked; done waits on a clean live start (KB-2175, KB-2183). A measured idle test start of 1863 s logged 0 warnings and 0 errors; a control run did produce warnings and errors. The start outside mesh mode was not measured.",eta_utc:null},
  {id:"k2095",label:"Slow fresh join (KB-2095)",cat:"core",status:"done",cards:["KB-2095"],summary:"A fresh or restarted gateway takes too long to join the mesh.",update:"Done: merged to main. Join gate cut fresh join to 12-15 s (was 142-149 s; bound 60 s). Independent check passed; follow-ups in KB-2139. Only active when mesh mode is on.",eta_utc:null},
  {id:"r2bprobe",label:"R2b prerequisite probe",cat:"core",status:"done",cards:[],summary:"Checks needed before the cross-network leg can start.",update:"Done. The second machine needs the tunnel tool installed and a fresh checkout. The test gets its own launcher.",eta_utc:null},
- {id:"r4",label:"Public announce + discover (R4)",cat:"core",status:"wip",cards:["KB-1859"],summary:"Public gateways announce, find each other, cap links at 3.",update:"Admission rules are being measured; the choice needs an owner decision (KB-2099). Prerequisites: KB-2095 and KB-2097 are done; KB-2093 is merged and waits on a clean live start; KB-1855 (R2b) is still blocked on its speed run; KB-2099 is the owner decision. Others filed: KB-2105, KB-2107, KB-2109, KB-2111, KB-2113, KB-2143, KB-2149. R5 and R6 wait for R4. Next: the KB-1855 speed run on quiet machines.",eta_utc:null},
+ {id:"r4",label:"Public announce + discover (R4)",cat:"core",status:"wip",cards:["KB-1859"],summary:"Public gateways announce, find each other, cap links at 3.",update:"Admission rules are being measured; the choice needs an owner decision (KB-2099). Prerequisites: KB-2095 and KB-2097 are done; KB-2093 is merged and waits on a clean live start; KB-1855 (R2b) is still blocked on its speed run; KB-2099 is the owner decision. Others filed: KB-2105, KB-2107, KB-2109, KB-2111, KB-2113, KB-2143, KB-2149. R5 and R6 wait for R4. Sub-cards KB-2185 to KB-2199 are queued. Next: the KB-1855 speed run on quiet machines.",eta_utc:null},
  {id:"k2097",label:"Gateway announcement hardening (KB-2097)",cat:"core",status:"done",cards:["KB-2097"],summary:"Hardening step for gateway-to-gateway announcements.",update:"Done: merged to main. Independent check found test blind spots; they became backlog cards (KB-2137). Only active when mesh mode is on.",eta_utc:null},
  {id:"k2101",label:"Gateway link limits (KB-2101)",cat:"core",status:"done",cards:["KB-2101"],summary:"Hardening step for limits on gateway links.",update:"Done: merged (fde2de0ac) and live since the 15:52 UTC restart on 2026-11-27; mesh mode only, off live. Follow-ups listed in the progress doc.",eta_utc:null},
  {id:"k2115",label:"Forced-trigger scratch test (KB-2115)",cat:"core",status:"queued",cards:["KB-2115"],summary:"Scratch test that forces the start-up condition for round R2a.",update:"Queued. Whether it counts toward closing R2a is decided before any run.",eta_utc:null},
@@ -155,6 +155,14 @@ const NODES = [
  {id:"k2179",label:"Tunnel start follow-ups (KB-2179)",cat:"core",status:"queued",cards:["KB-2179"],summary:"Follow-up items from the tunnel start check.",update:"Queued; not started.",eta_utc:null},
  {id:"k2181",label:"First-start log line (KB-2181)",cat:"core",status:"queued",cards:["KB-2181"],summary:"A first start of a test gateway logs one info line about a missing file.",update:"Queued: confirm this is normal on a first start and stop reporting it as a failure.",eta_utc:null},
  {id:"k2183",label:"Tunnel start follow-up (KB-2183)",cat:"core",status:"queued",cards:["KB-2183"],summary:"Follow-up from the tunnel start check.",update:"Queued; cause not established.",eta_utc:null},
+ {id:"k2185",label:"R4 safety step (KB-2185)",cat:"core",status:"queued",cards:["KB-2185"],summary:"Safety step needed before parts of round R4.",update:"Queued; comes first.",eta_utc:null},
+ {id:"k2187",label:"Gateway listing record (KB-2187)",cat:"core",status:"queued",cards:["KB-2187"],summary:"Public gateways publish and withdraw their listing.",update:"Queued; needs KB-2185.",eta_utc:null},
+ {id:"k2189",label:"Public discovery loop (KB-2189)",cat:"core",status:"queued",cards:["KB-2189"],summary:"The running loop for public announce and discovery.",update:"Queued; needs KB-2187.",eta_utc:null},
+ {id:"k2191",label:"Seed list reader (KB-2191)",cat:"core",status:"queued",cards:["KB-2191"],summary:"Read the list of first gateways to contact.",update:"Queued; part of R4.",eta_utc:null},
+ {id:"k2193",label:"Mesh link cap (KB-2193)",cat:"core",status:"queued",cards:["KB-2193"],summary:"Apply the cap of 3 links in mesh mode.",update:"Queued; mesh mode only.",eta_utc:null},
+ {id:"k2195",label:"Ten-gateway test rig (KB-2195)",cat:"core",status:"queued",cards:["KB-2195"],summary:"A local test with ten gateways for the R4 measure.",update:"Queued; part of R4.",eta_utc:null},
+ {id:"k2197",label:"Mesh roster test (KB-2197)",cat:"core",status:"queued",cards:["KB-2197"],summary:"A test for roster handling in mesh mode.",update:"Queued; part of R4.",eta_utc:null},
+ {id:"k2199",label:"Admission step seam (KB-2199)",cat:"core",status:"queued",cards:["KB-2199"],summary:"A swappable admission step whose default behaves like today.",update:"Queued; adopts no new admission rule.",eta_utc:null},
  {id:"k2169",label:"History sync efficiency (KB-2169)",cat:"core",status:"queued",cards:["KB-2169"],summary:"Fewer repeated history syncs between gateways.",update:"Queued; not started.",eta_utc:null},
  {id:"k2133",label:"Discovery code cleanup (KB-2133)",cat:"core",status:"queued",cards:["KB-2133"],summary:"Small cleanup in gateway discovery code.",update:"Queued; low priority.",eta_utc:null},
  {id:"r5",label:"Private request + approve (R5)",cat:"core",status:"blocked",cards:["KB-1861"],summary:"Ask a private gateway to link; the target approves.",update:"KB-1861: needs R4.",eta_utc:null},
@@ -205,6 +213,7 @@ const NODES = [
  {id:"b1761",label:"Tunnel config discovery",cat:"r7",status:"blocked",cards:["KB-1761","KB-1669"],summary:"Agent clients find any gateway from the tunnel index.",update:"Card names no dependency, but the plan puts R7 after R4 and R5.",eta_utc:null},
  {id:"b1781",label:"Load steering decision",cat:"r7",status:"done",cards:["KB-1781"],summary:"Load steering is dropped in mesh mode until R7.",update:"Decided 2026-11-25; Done.",eta_utc:null},
  {id:"b1693",label:"Fleet-to-mesh hygiene",cat:"r7",status:"queued",cards:["KB-1693"],summary:"Docs and readback steps stop naming only fleet slot files.",update:"Queued.",eta_utc:null},
+ {id:"k2201",label:"Release tools without fleet file (KB-2201)",cat:"r7",status:"queued",cards:["KB-2201"],summary:"Deploy and announce tools work without the fleet file.",update:"Queued; part of R7.",eta_utc:null},
 
  {id:"g1779",label:"Sign-in settings test (KB-1779)",cat:"gates",status:"queued",cards:["KB-1779"],summary:"Scratch mesh test of the sign-in settings.",update:"Queued.",eta_utc:null},
  {id:"g1803",label:"Link limits sizing",cat:"gates",status:"queued",cards:["KB-1803"],summary:"Size gateway-to-gateway limits against real traffic.",update:"Queued.",eta_utc:null},
@@ -223,7 +232,12 @@ const NODES = [
  {id:"k1927",label:"Presence hardening (KB-1927)",cat:"gates",status:"done",cards:["KB-1927"],summary:"Hardening step before cutover.",update:"Done: merged and live since 2026-11-26 19:00Z restart; clean start window. Follow-ups KB-2045, KB-2047, KB-2049.",eta_utc:null},
  {id:"k1929",label:"Member-list guard (KB-1929)",cat:"gates",status:"done",cards:["KB-1929"],summary:"Hardening step before cutover.",update:"Done; live in v1.0.343, start window clean (0 warnings).",eta_utc:null},
  {id:"g1793",label:"Client join hardening (KB-1793)",cat:"gates",status:"queued",cards:["KB-1793"],summary:"Hardening step for the older client join path.",update:"Queued; needs KB-1783.",eta_utc:null},
- {id:"g1809",label:"Mixed versions",cat:"gates",status:"queued",cards:["KB-1809"],summary:"Every gateway needs the new build before any enters mesh mode.",update:"Queued; runbook line.",eta_utc:null},
+ {id:"g1809",label:"Mixed versions",cat:"gates",status:"blocked",cards:["KB-1809"],summary:"Every gateway needs the same build before any enters mesh mode.",update:"Blocked: runbook merged; done waits on a clean live start.",eta_utc:null},
+ {id:"k2203",label:"Cutover data checks (KB-2203)",cat:"gates",status:"queued",cards:["KB-2203"],summary:"Each gateway keeps its data and identity across the cutover.",update:"Queued; scratch rig only.",eta_utc:null},
+ {id:"k2205",label:"Rollback drill again (KB-2205)",cat:"gates",status:"queued",cards:["KB-2205"],summary:"Repeat the scratch rollback drill after R7.",update:"Queued; waits for the R7 work.",eta_utc:null},
+ {id:"k2207",label:"Build version check (KB-2207)",cat:"gates",status:"queued",cards:["KB-2207"],summary:"Read each gateway build version before the cutover.",update:"Queued; from the cutover runbook.",eta_utc:null},
+ {id:"k2209",label:"Version mismatch notice (KB-2209)",cat:"gates",status:"queued",cards:["KB-2209"],summary:"A clear log warning when gateway versions differ.",update:"Queued; from the cutover runbook.",eta_utc:null},
+ {id:"k2211",label:"Launcher log settings (KB-2211)",cat:"gates",status:"queued",cards:["KB-2211"],summary:"Both gateway launchers use matching default log settings.",update:"Queued; from the cutover runbook.",eta_utc:null},
  {id:"g1783",label:"Desktop app attach",cat:"gates",status:"queued",cards:["KB-1783"],summary:"Desktop and non-gateway servers must still attach to gateways.",update:"Queued; waits on peer work, KB-1789 and KB-1791.",eta_utc:null},
 
  {id:"k2099",label:"New gateway admission (KB-2099)",cat:"user",status:"blocked",cards:["KB-2099"],summary:"How new, unknown gateways get let into the public network.",update:"Blocked: waiting on the owner's decision.",eta_utc:null},
@@ -242,6 +256,7 @@ const EDGES = [
  ["launcher","g1779"],["trust","g1803"],["trust","g1805"],["trust","g1947"],["g1947","g1949"],["g1949","k2025"],["g1949","k2027"],["g1949","k2031"],["trust","g1793"],["history","g1809"],["peering","g1783"],
  ["tooling","ucut"],["r6","ucut"],["g1779","ucut"],["g1803","ucut"],["g1805","ucut"],["g1947","ucut"],["g1949","ucut"],["k1927","ucut"],["k1929","ucut"],["k2015","ucut"],["k2017","ucut"],["k2011","k2009"],["k2009","ucut"],["k1929","d1843"],["g1793","ucut"],["g1809","ucut"],["g1783","ucut"],
  ["presence","k2073"],["k2073","k2051"],["carrier","k2079"],["k2079","k2051"],["k2079","k2081"],["g1947","k2029"],["d1903","k2033"],["k2073","ucut"],["k2079","ucut"],["k2051","ucut"],
+ ["k2185","k2187"],["k2187","k2189"],["k2189","r4"],["k2191","r4"],["k2193","r4"],["k2195","r4"],["k2197","r4"],["k2199","r4"],["g1809","k2207"],["g1809","k2209"],["g1809","k2211"],["tooling","k2205"],["k2201","ucut"],["k2203","ucut"],["k2205","ucut"],["k2207","ucut"],["k2209","ucut"],
  ["ucut","udel"],["udel","usoak"]
 ];
 // ===== END DATA =====
