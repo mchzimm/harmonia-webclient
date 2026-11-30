@@ -63,7 +63,7 @@ a{color:var(--accent)}
 <main>
 <h1>Harmonia Mesh Gateways</h1>
 <p class="sub">Gateways link into a mesh, public or private, instead of a fixed fleet. Hover or tap a box for details.</p>
-<p class="stamp">Updated <span id="upd">2026-11-30T14:27:09Z</span></p>
+<p class="stamp">Updated <span id="upd">2026-11-30T15:08:40Z</span></p>
 <div class="bar" id="legend">
 <span class="chip"><span class="sw done"></span>Done <b id="c-done">0</b></span>
 <span class="chip"><span class="sw wip"></span>In progress <b id="c-wip">0</b></span>
@@ -80,7 +80,7 @@ a{color:var(--accent)}
 <div id="tip" role="dialog" aria-live="polite"></div>
 <script>
 // ===== DATA: edit here. status: done|wip|queued|blocked. wip = work really underway; queued = not started. eta_utc: ISO UTC or null. =====
-const UPDATED = "2026-11-30T14:27:09Z";
+const UPDATED = "2026-11-30T15:08:40Z";
 const CATS = [
   {id:"clients", label:"Clients"},
   {id:"life", label:"Gateway lifecycle"},
@@ -96,6 +96,7 @@ const NODES = [
  {id:"k2307",label:"Binding retry noise (KB-2307)",cat:"clients",status:"queued",cards:["KB-2307"],summary:"Skip binding retries for clients that can never accept one.",update:"Queued; not started.",eta_utc:null},
  {id:"k2309",label:"Duplicate test rows (KB-2309)",cat:"clients",status:"queued",cards:["KB-2309"],summary:"Find why duplicate test rows reach another gateway.",update:"Queued; not started.",eta_utc:null},
  {id:"k2311",label:"Nearby list drop (KB-2311)",cat:"clients",status:"queued",cards:["KB-2311"],summary:"The nearby list showed fewer rows after a reload.",update:"Queued; cause not established. A log comparison found no general slowdown.",eta_utc:null},
+ {id:"k2331",label:"Presence list follow-up (KB-2331)",cat:"clients",status:"queued",cards:["KB-2331"],summary:"An observation about how test tabs appear in gateway lists.",update:"Queued; not started.",eta_utc:null},
  {id:"k2287",label:"Binding timing follow-up (KB-2287)",cat:"clients",status:"queued",cards:["KB-2287"],summary:"Timing follow-up from the gateway binding check.",update:"Queued; measure first.",eta_utc:null},
  {id:"k2289",label:"Binding hardening (KB-2289)",cat:"clients",status:"queued",cards:["KB-2289"],summary:"Hardening step for gateway binding.",update:"Queued; not started.",eta_utc:null},
  {id:"k2291",label:"Binding retry follow-up (KB-2291)",cat:"clients",status:"queued",cards:["KB-2291"],summary:"A binding request may not be sent again in one rare case.",update:"Queued; a test comes first.",eta_utc:null},
@@ -133,8 +134,8 @@ const NODES = [
  {id:"k2147",label:"Mesh rejoin follow-up (KB-2147)",cat:"core",status:"done",cards:["KB-2147"],summary:"Follow-up on bookkeeping when a gateway leaves and rejoins the mesh.",update:"Done: merged; start check clean (start only, mesh mode off live).",eta_utc:null},
  {id:"k2297",label:"Gateway move follow-up (KB-2297)",cat:"core",status:"queued",cards:["KB-2297"],summary:"Follow-up on bookkeeping after a gateway leaves and joins another.",update:"Queued; a test comes first. Mesh mode only, off live.",eta_utc:null},
  {id:"k2299",label:"Mesh bookkeeping follow-up (KB-2299)",cat:"core",status:"queued",cards:["KB-2299"],summary:"Follow-up on gateway state bookkeeping.",update:"Queued; a test comes first. Mesh mode only, off live.",eta_utc:null},
- {id:"k2301",label:"Leave timing follow-up (KB-2301)",cat:"core",status:"wip",cards:["KB-2301"],summary:"Rare timing case around a gateway leaving the mesh.",update:"Merged; closing after start check.",eta_utc:null},
- {id:"k2303",label:"Leave notice follow-up (KB-2303)",cat:"core",status:"wip",cards:["KB-2303"],summary:"Rare timing case in notices after a gateway leaves the mesh.",update:"Merged; closing after start check.",eta_utc:null},
+ {id:"k2301",label:"Leave timing follow-up (KB-2301)",cat:"core",status:"wip",cards:["KB-2301"],summary:"Rare timing case around a gateway leaving the mesh.",update:"Live; closing held on a start check.",eta_utc:null},
+ {id:"k2303",label:"Leave notice follow-up (KB-2303)",cat:"core",status:"wip",cards:["KB-2303"],summary:"Rare timing case in notices after a gateway leaves the mesh.",update:"Live; closing held on a start check.",eta_utc:null},
  {id:"k2325",label:"Gateway leave follow-up (KB-2325)",cat:"core",status:"wip",cards:["KB-2325"],summary:"Follow-up on gateway leave handling.",update:"In progress. Mesh mode only, off live.",eta_utc:null},
  {id:"k2327",label:"Leave message follow-up (KB-2327)",cat:"core",status:"queued",cards:["KB-2327"],summary:"Follow-up on messages around a gateway leaving.",update:"Queued; a test comes first. Mesh mode only, off live.",eta_utc:null},
  {id:"k2329",label:"Leave cleanup follow-up (KB-2329)",cat:"core",status:"queued",cards:["KB-2329"],summary:"Small cleanup items around gateway leave handling.",update:"Queued; a test comes first. Mesh mode only, off live.",eta_utc:null},
@@ -161,7 +162,7 @@ const NODES = [
  {id:"k2225",label:"Test isolation (KB-2225)",cat:"core",status:"queued",cards:["KB-2225"],summary:"Move the remaining network tests to an isolated setup.",update:"Queued; not started.",eta_utc:null},
  {id:"k2137",label:"Test gaps (KB-2137)",cat:"core",status:"queued",cards:["KB-2137"],summary:"Close test gaps found by independent checks.",update:"Queued; not started.",eta_utc:null},
  {id:"k2313",label:"Unrun join checks (KB-2313)",cat:"core",status:"queued",cards:["KB-2313"],summary:"Checks left over from the fresh-join follow-ups.",update:"Queued; not started.",eta_utc:null},
- {id:"k2315",label:"Mesh follow-up check (KB-2315)",cat:"core",status:"wip",cards:["KB-2315"],summary:"A follow-up check found by reading code.",update:"Fix live; closing held on a start check.",eta_utc:null},
+ {id:"k2315",label:"Mesh follow-up check (KB-2315)",cat:"core",status:"wip",cards:["KB-2315"],summary:"A follow-up check found by reading code.",update:"Live; closing held on a start check.",eta_utc:null},
  {id:"k2317",label:"Log message follow-up (KB-2317)",cat:"core",status:"queued",cards:["KB-2317"],summary:"Clearer log messages during a version upgrade.",update:"Queued; not started.",eta_utc:null},
  {id:"k2319",label:"Mesh hardening step (KB-2319)",cat:"core",status:"queued",cards:["KB-2319"],summary:"Further hardening step after the earlier follow-up.",update:"Queued; not started.",eta_utc:null},
  {id:"k2321",label:"Unsteady join test (KB-2321)",cat:"core",status:"queued",cards:["KB-2321"],summary:"A test failed because of a fault in its helper.",update:"Queued; not started.",eta_utc:null},
@@ -300,7 +301,7 @@ const NODES = [
 ];
 // [from, to, label?]
 const EDGES = [
- ["k2277","k2307"],["clients","k2309"],["clients","k2311"],
+ ["k2277","k2307"],["clients","k2309"],["clients","k2311"],["clients","k2331"],
  ["r31","park"],["clients","tunnel"],["tunnel","launcher"],["ident","launcher"],["launcher","ids"],["ids","carrier"],
  ["carrier","guard"],["guard","peering"],["peering","trust"],["trust","history"],["peering","presence"],
  ["presence","route"],["k2175","k2183"],["k2183","k2275"],["k2275","k2283"],["k2149","k2285"],["k2277","k2287"],["k2277","k2289"],["k2277","k2291"],["k2277","k2293"],["k2139","k2313"],["k2147","k2297"],["k2147","k2299"],["k2147","k2301"],["k2147","k2303"],["k2301","k2325"],["k2301","k2327"],["k2301","k2329"],["k2315","k2317"],["k2315","k2319"],["k2139","k2321"],["k2139","k2305"],["clients","k2277"],["k2275","k2279"],["k2143","k2281"],["k2281","r2b"],["carrier","t5"],["carrier","r2b"],["t5","k1917"],["k1933","k1917"],["t5","r2b"],["presence","r31"],["r2bprobe","r2b"],["r2b","r4"],["r31","r4"],["k2093","r4"],["k2095","r4"],["k2097","r4"],["k2135","r4"],["k2137","r4"],["k2139","r4"],["k2141","r4"],["k2105","r4"],["k2107","r4"],["k2109","r4"],["k2111","r4"],["k2113","r4"],["k2121","r4"],["k2127","r4"],["k2113","k2121"],["k2121","k2099"],["k2121","k2123"],["k2123","k2099"],["k2097","k2125"],["k2093","r2b"],["k2101","r4"],["k2103","r4"],["k2099","r4"],["k2115","carrier"],["k2129","k2115"],["k2131","r4"],["k2131","k2157"],["k2131","k2159"],["k2131","k2161"],["k2175","k2161"],["k2175","k2131"],["k2093","k2163"],["k2163","r2b"],["k2165","k2093"],["k2093","k2167"],["k2161","k2169"],["k2133","r4"],["k2101","k2117"],["k2101","k2119"],["k2117","k2119"],["k2093","k2143"],["k2143","r4"],["k2145","k2093"],["k2093","k2153"],["k2093","k2177"],["k2117","k2147"],["k2117","k2149"],["k2149","r4"],["k2093","k2151"],["k2093","k2181"],["k2175","k2179"],["k2175","k2015"],["r4","r5"],["r31","r6"],["r4","r6"],["r6","clients"],
