@@ -63,7 +63,7 @@ a{color:var(--accent)}
 <main>
 <h1>Harmonia Mesh Gateways</h1>
 <p class="sub">Gateways link into a mesh, public or private, instead of a fixed fleet. Hover or tap a box for details.</p>
-<p class="stamp">Updated <span id="upd">2026-11-30T07:37:03Z</span></p>
+<p class="stamp">Updated <span id="upd">2026-11-30T08:20:37Z</span></p>
 <div class="bar" id="legend">
 <span class="chip"><span class="sw done"></span>Done <b id="c-done">0</b></span>
 <span class="chip"><span class="sw wip"></span>In progress <b id="c-wip">0</b></span>
@@ -80,7 +80,7 @@ a{color:var(--accent)}
 <div id="tip" role="dialog" aria-live="polite"></div>
 <script>
 // ===== DATA: edit here. status: done|wip|queued|blocked. wip = work really underway; queued = not started. eta_utc: ISO UTC or null. =====
-const UPDATED = "2026-11-30T08:16:30Z";
+const UPDATED = "2026-11-30T08:20:37Z";
 const CATS = [
   {id:"clients", label:"Clients"},
   {id:"life", label:"Gateway lifecycle"},
@@ -91,7 +91,7 @@ const CATS = [
   {id:"user", label:"Reserved for the user"}
 ];
 const NODES = [
- {id:"clients",label:"Browsers + apps",cat:"clients",status:"done",cards:[],summary:"Tabs and apps reach a gateway through its tunnel.",update:"Test tabs read back v1.0.344 on three test identities; the fourth was offline.",eta_utc:null},
+ {id:"clients",label:"Browsers + apps",cat:"clients",status:"done",cards:[],summary:"Tabs and apps reach a gateway through its tunnel.",update:"Read 2026-11-30 08:20Z: 4 webclient tabs, all v1.0.345 (gw-a 2, gw-b 1, private gateway 1); a second private gateway listed none.",eta_utc:null},
  {id:"k2277",label:"Private gateway binding (KB-2277)",cat:"clients",status:"blocked",cards:["KB-2277"],summary:"A user added to a private gateway should move to it and stay there.",update:"Blocked: merged and live in v1.0.345 after a restart; start check clean. A live check is pending because the reporting user's tab is not open. Full regression not run.",eta_utc:null},
  {id:"k2307",label:"Binding retry noise (KB-2307)",cat:"clients",status:"queued",cards:["KB-2307"],summary:"Skip binding retries for clients that can never accept one.",update:"Queued; not started.",eta_utc:null},
  {id:"k2309",label:"Duplicate test rows (KB-2309)",cat:"clients",status:"queued",cards:["KB-2309"],summary:"Find why duplicate test rows reach another gateway.",update:"Queued; not started.",eta_utc:null},
