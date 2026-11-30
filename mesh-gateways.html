@@ -80,7 +80,7 @@ a{color:var(--accent)}
 <div id="tip" role="dialog" aria-live="polite"></div>
 <script>
 // ===== DATA: edit here. status: done|wip|queued|blocked. wip = work really underway; queued = not started. eta_utc: ISO UTC or null. =====
-const UPDATED = "2026-11-30T07:37:03Z";
+const UPDATED = "2026-11-30T08:13:00Z";
 const CATS = [
   {id:"clients", label:"Clients"},
   {id:"life", label:"Gateway lifecycle"},
@@ -92,7 +92,10 @@ const CATS = [
 ];
 const NODES = [
  {id:"clients",label:"Browsers + apps",cat:"clients",status:"done",cards:[],summary:"Tabs and apps reach a gateway through its tunnel.",update:"Test tabs read back v1.0.344 on three test identities; the fourth was offline.",eta_utc:null},
- {id:"k2277",label:"Private gateway binding (KB-2277)",cat:"clients",status:"wip",cards:["KB-2277"],summary:"A user added to a private gateway should move to it and stay there.",update:"Not merged: the fix passed a separate check; merge and restart are pending.",eta_utc:null},
+ {id:"k2277",label:"Private gateway binding (KB-2277)",cat:"clients",status:"blocked",cards:["KB-2277"],summary:"A user added to a private gateway should move to it and stay there.",update:"Blocked: merged and live in v1.0.345 after a restart; start check clean. A live check is pending because the reporting user's tab is not open. Full regression not run.",eta_utc:null},
+ {id:"k2307",label:"Binding retry noise (KB-2307)",cat:"clients",status:"queued",cards:["KB-2307"],summary:"Skip binding retries for clients that can never accept one.",update:"Queued; not started.",eta_utc:null},
+ {id:"k2309",label:"Duplicate test rows (KB-2309)",cat:"clients",status:"queued",cards:["KB-2309"],summary:"Find why duplicate test rows reach another gateway.",update:"Queued; not started.",eta_utc:null},
+ {id:"k2311",label:"Nearby list drop (KB-2311)",cat:"clients",status:"queued",cards:["KB-2311"],summary:"The nearby list showed fewer rows after a reload.",update:"Queued; cause not established, being compared.",eta_utc:null},
  {id:"k2287",label:"Binding timing follow-up (KB-2287)",cat:"clients",status:"queued",cards:["KB-2287"],summary:"Timing follow-up from the gateway binding check.",update:"Queued; measure first.",eta_utc:null},
  {id:"k2289",label:"Binding hardening (KB-2289)",cat:"clients",status:"queued",cards:["KB-2289"],summary:"Hardening step for gateway binding.",update:"Queued; not started.",eta_utc:null},
  {id:"k2291",label:"Binding retry follow-up (KB-2291)",cat:"clients",status:"queued",cards:["KB-2291"],summary:"A binding request may not be sent again in one rare case.",update:"Queued; a test comes first.",eta_utc:null},
@@ -289,6 +292,7 @@ const NODES = [
 ];
 // [from, to, label?]
 const EDGES = [
+ ["k2277","k2307"],["clients","k2309"],["clients","k2311"],
  ["r31","park"],["clients","tunnel"],["tunnel","launcher"],["ident","launcher"],["launcher","ids"],["ids","carrier"],
  ["carrier","guard"],["guard","peering"],["peering","trust"],["trust","history"],["peering","presence"],
  ["presence","route"],["k2175","k2183"],["k2183","k2275"],["k2275","k2283"],["k2149","k2285"],["k2277","k2287"],["k2277","k2289"],["k2277","k2291"],["k2277","k2293"],["k2147","k2297"],["k2147","k2299"],["k2147","k2301"],["k2147","k2303"],["k2139","k2305"],["clients","k2277"],["k2275","k2279"],["k2143","k2281"],["k2281","r2b"],["carrier","t5"],["carrier","r2b"],["t5","k1917"],["k1933","k1917"],["t5","r2b"],["presence","r31"],["r2bprobe","r2b"],["r2b","r4"],["r31","r4"],["k2093","r4"],["k2095","r4"],["k2097","r4"],["k2135","r4"],["k2137","r4"],["k2139","r4"],["k2141","r4"],["k2105","r4"],["k2107","r4"],["k2109","r4"],["k2111","r4"],["k2113","r4"],["k2121","r4"],["k2127","r4"],["k2113","k2121"],["k2121","k2099"],["k2121","k2123"],["k2123","k2099"],["k2097","k2125"],["k2093","r2b"],["k2101","r4"],["k2103","r4"],["k2099","r4"],["k2115","carrier"],["k2129","k2115"],["k2131","r4"],["k2131","k2157"],["k2131","k2159"],["k2131","k2161"],["k2175","k2161"],["k2175","k2131"],["k2093","k2163"],["k2163","r2b"],["k2165","k2093"],["k2093","k2167"],["k2161","k2169"],["k2133","r4"],["k2101","k2117"],["k2101","k2119"],["k2117","k2119"],["k2093","k2143"],["k2143","r4"],["k2145","k2093"],["k2093","k2153"],["k2093","k2177"],["k2117","k2147"],["k2117","k2149"],["k2149","r4"],["k2093","k2151"],["k2093","k2181"],["k2175","k2179"],["k2175","k2015"],["r4","r5"],["r31","r6"],["r4","r6"],["r6","clients"],
