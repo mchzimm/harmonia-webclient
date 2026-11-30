@@ -63,7 +63,7 @@ a{color:var(--accent)}
 <main>
 <h1>Harmonia Mesh Gateways</h1>
 <p class="sub">Gateways link into a mesh, public or private, instead of a fixed fleet. Hover or tap a box for details.</p>
-<p class="stamp">Updated <span id="upd">2026-11-30T08:37:11Z</span></p>
+<p class="stamp">Updated <span id="upd">2026-11-30T08:48:23Z</span></p>
 <div class="bar" id="legend">
 <span class="chip"><span class="sw done"></span>Done <b id="c-done">0</b></span>
 <span class="chip"><span class="sw wip"></span>In progress <b id="c-wip">0</b></span>
@@ -80,7 +80,7 @@ a{color:var(--accent)}
 <div id="tip" role="dialog" aria-live="polite"></div>
 <script>
 // ===== DATA: edit here. status: done|wip|queued|blocked. wip = work really underway; queued = not started. eta_utc: ISO UTC or null. =====
-const UPDATED = "2026-11-30T08:37:11Z";
+const UPDATED = "2026-11-30T08:48:23Z";
 const CATS = [
   {id:"clients", label:"Clients"},
   {id:"life", label:"Gateway lifecycle"},
@@ -158,7 +158,7 @@ const NODES = [
  {id:"k2225",label:"Test isolation (KB-2225)",cat:"core",status:"queued",cards:["KB-2225"],summary:"Move the remaining network tests to an isolated setup.",update:"Queued; not started.",eta_utc:null},
  {id:"k2137",label:"Test gaps (KB-2137)",cat:"core",status:"queued",cards:["KB-2137"],summary:"Close test gaps found by independent checks.",update:"Queued; not started.",eta_utc:null},
  {id:"k2313",label:"Unrun join checks (KB-2313)",cat:"core",status:"queued",cards:["KB-2313"],summary:"Checks left over from the fresh-join follow-ups.",update:"Queued; not started.",eta_utc:null},
- {id:"k2315",label:"Mesh follow-up check (KB-2315)",cat:"core",status:"queued",cards:["KB-2315"],summary:"A follow-up check found by reading code.",update:"Queued; not started.",eta_utc:null},
+ {id:"k2315",label:"Mesh follow-up check (KB-2315)",cat:"core",status:"wip",cards:["KB-2315"],summary:"A follow-up check found by reading code.",update:"In progress: confirmed by test; fix being built.",eta_utc:null},
  {id:"k2139",label:"Fresh-join follow-ups (KB-2139)",cat:"core",status:"done",cards:["KB-2139"],summary:"Follow-up items after the fresh-join fix.",update:"Done: merged; start check clean (start only, mesh mode off live). Unrun checks moved to KB-2313.",eta_utc:null},
  {id:"k2141",label:"Flaky tests (KB-2141)",cat:"core",status:"done",cards:["KB-2141"],summary:"A test fails now and then under heavy load but passes alone.",update:"Done: merged; the live restart check was clean (0 warnings on all four gateways). Test-only change.",eta_utc:null},
  {id:"k2129",label:"Busy storage test (KB-2129)",cat:"core",status:"queued",cards:["KB-2129"],summary:"An intermittent test about a busy storage service (round R2a area).",update:"Queued; cause not established.",eta_utc:null},
