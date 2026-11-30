@@ -63,7 +63,7 @@ a{color:var(--accent)}
 <main>
 <h1>Harmonia Mesh Gateways</h1>
 <p class="sub">Gateways link into a mesh, public or private, instead of a fixed fleet. Hover or tap a box for details.</p>
-<p class="stamp">Updated <span id="upd">2026-11-30T15:08:40Z</span></p>
+<p class="stamp">Updated <span id="upd">2026-11-30T16:19:16Z</span></p>
 <div class="bar" id="legend">
 <span class="chip"><span class="sw done"></span>Done <b id="c-done">0</b></span>
 <span class="chip"><span class="sw wip"></span>In progress <b id="c-wip">0</b></span>
@@ -80,7 +80,7 @@ a{color:var(--accent)}
 <div id="tip" role="dialog" aria-live="polite"></div>
 <script>
 // ===== DATA: edit here. status: done|wip|queued|blocked. wip = work really underway; queued = not started. eta_utc: ISO UTC or null. =====
-const UPDATED = "2026-11-30T15:08:40Z";
+const UPDATED = "2026-11-30T16:19:16Z";
 const CATS = [
   {id:"clients", label:"Clients"},
   {id:"life", label:"Gateway lifecycle"},
@@ -136,7 +136,7 @@ const NODES = [
  {id:"k2299",label:"Mesh bookkeeping follow-up (KB-2299)",cat:"core",status:"queued",cards:["KB-2299"],summary:"Follow-up on gateway state bookkeeping.",update:"Queued; a test comes first. Mesh mode only, off live.",eta_utc:null},
  {id:"k2301",label:"Leave timing follow-up (KB-2301)",cat:"core",status:"wip",cards:["KB-2301"],summary:"Rare timing case around a gateway leaving the mesh.",update:"Live; closing held on a start check.",eta_utc:null},
  {id:"k2303",label:"Leave notice follow-up (KB-2303)",cat:"core",status:"wip",cards:["KB-2303"],summary:"Rare timing case in notices after a gateway leaves the mesh.",update:"Live; closing held on a start check.",eta_utc:null},
- {id:"k2325",label:"Gateway leave follow-up (KB-2325)",cat:"core",status:"wip",cards:["KB-2325"],summary:"Follow-up on gateway leave handling.",update:"In progress. Mesh mode only, off live.",eta_utc:null},
+ {id:"k2325",label:"Gateway leave follow-up (KB-2325)",cat:"core",status:"wip",cards:["KB-2325"],summary:"Follow-up on gateway leave handling.",update:"Merged; closing after start check.",eta_utc:null},
  {id:"k2327",label:"Leave message follow-up (KB-2327)",cat:"core",status:"queued",cards:["KB-2327"],summary:"Follow-up on messages around a gateway leaving.",update:"Queued; a test comes first. Mesh mode only, off live.",eta_utc:null},
  {id:"k2329",label:"Leave cleanup follow-up (KB-2329)",cat:"core",status:"queued",cards:["KB-2329"],summary:"Small cleanup items around gateway leave handling.",update:"Queued; a test comes first. Mesh mode only, off live.",eta_utc:null},
  {id:"k2305",label:"Unsteady helper test (KB-2305)",cat:"core",status:"queued",cards:["KB-2305"],summary:"A test helper failed once in 18 runs.",update:"Queued; not started.",eta_utc:null},
