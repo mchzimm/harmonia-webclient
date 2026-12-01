@@ -63,7 +63,7 @@ a{color:var(--accent)}
 <main>
 <h1>Harmonia Mesh Gateways</h1>
 <p class="sub">Gateways link into a mesh, public or private, instead of a fixed fleet. Hover or tap a box for details.</p>
-<p class="stamp">Updated <span id="upd">2026-11-30T18:05:59Z</span></p>
+<p class="stamp">Updated <span id="upd">2026-12-01T20:09:18Z</span></p>
 <div class="bar" id="legend">
 <span class="chip"><span class="sw done"></span>Done <b id="c-done">0</b></span>
 <span class="chip"><span class="sw wip"></span>In progress <b id="c-wip">0</b></span>
@@ -80,7 +80,7 @@ a{color:var(--accent)}
 <div id="tip" role="dialog" aria-live="polite"></div>
 <script>
 // ===== DATA: edit here. status: done|wip|queued|blocked. wip = work really underway; queued = not started. eta_utc: ISO UTC or null. =====
-const UPDATED = "2026-11-30T18:05:59Z";
+const UPDATED = "2026-12-01T20:09:18Z";
 const CATS = [
   {id:"clients", label:"Clients"},
   {id:"life", label:"Gateway lifecycle"},
@@ -137,9 +137,9 @@ const NODES = [
  {id:"k2301",label:"Leave timing follow-up (KB-2301)",cat:"core",status:"wip",cards:["KB-2301"],summary:"Rare timing case around a gateway leaving the mesh.",update:"Live; closing held: the latest start check (restart 17:07 UTC) had warnings on 3 of 4 gateways, 0 errors.",eta_utc:null},
  {id:"k2303",label:"Leave notice follow-up (KB-2303)",cat:"core",status:"wip",cards:["KB-2303"],summary:"Rare timing case in notices after a gateway leaves the mesh.",update:"Live; closing held: the latest start check (restart 17:07 UTC) had warnings on 3 of 4 gateways, 0 errors.",eta_utc:null},
  {id:"k2325",label:"Gateway leave follow-up (KB-2325)",cat:"core",status:"wip",cards:["KB-2325"],summary:"Follow-up on gateway leave handling.",update:"Live; closing held: the latest start check (restart 17:07 UTC) had warnings on 3 of 4 gateways, 0 errors.",eta_utc:null},
- {id:"k2327",label:"Leave message follow-up (KB-2327)",cat:"core",status:"wip",cards:["KB-2327"],summary:"Follow-up on messages around a gateway leaving.",update:"In progress: client-side leave cases, in verification. Mesh mode only, off live.",eta_utc:null},
- {id:"k2329",label:"Leave cleanup follow-up (KB-2329)",cat:"core",status:"queued",cards:["KB-2329"],summary:"Small cleanup items around gateway leave handling.",update:"Queued; a test comes first. Mesh mode only, off live.",eta_utc:null},
- {id:"k2347",label:"Leave handling follow-up (KB-2347)",cat:"core",status:"queued",cards:["KB-2347"],summary:"Follow-up on gateway bookkeeping when a client leaves.",update:"Queued; a test comes first. Mesh mode only, off live.",eta_utc:null},
+ {id:"k2327",label:"Leave message follow-up (KB-2327)",cat:"core",status:"wip",cards:["KB-2327"],summary:"Follow-up on messages around a gateway leaving.",update:"Merged and live since the restart around 19:38 UTC on 2026-12-01. Fix: leaving now cancels client accepts, link advertisements and snapshots still in flight. Measured: start check clean (0 errors, 0 warnings, 0 related lines). Closing held, not closed: mesh mode is off live, so the new code path has not run under real mesh traffic, and the start gate (KB-2275) is still open.",eta_utc:null},
+ {id:"k2329",label:"Leave cleanup follow-up (KB-2329)",cat:"core",status:"queued",cards:["KB-2329"],summary:"Small cleanup items around gateway leave handling.",update:"Queued; found while checking KB-2327: a refused connection can keep a slot, and a background check can outlive the leave. A test comes first. Mesh mode only, off live.",eta_utc:null},
+ {id:"k2347",label:"Leave handling follow-up (KB-2347)",cat:"core",status:"queued",cards:["KB-2347"],summary:"Follow-up on gateway bookkeeping when a client leaves.",update:"Queued; found while checking KB-2327: a gone client can linger in a gateway list for a few seconds. A test comes first. Mesh mode only, off live.",eta_utc:null},
  {id:"k2305",label:"Unsteady helper test (KB-2305)",cat:"core",status:"queued",cards:["KB-2305"],summary:"A test helper failed once in 18 runs.",update:"Queued; not started.",eta_utc:null},
  {id:"k2149",label:"Mesh join follow-up (KB-2149)",cat:"core",status:"done",cards:["KB-2149"],summary:"Follow-up on link bookkeeping during joins.",update:"Done: merged after a separate check; start check after the 2026-11-30 07:02 UTC restart clean on all four gateways.",eta_utc:null},
  {id:"k2285",label:"Join check follow-up (KB-2285)",cat:"core",status:"queued",cards:["KB-2285"],summary:"Small follow-up from the join check.",update:"Queued; a test comes first.",eta_utc:null},
