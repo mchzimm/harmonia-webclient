@@ -63,7 +63,7 @@ a{color:var(--accent)}
 <main>
 <h1>Harmonia Mesh Gateways</h1>
 <p class="sub">Gateways link into a mesh, public or private, instead of a fixed fleet. Hover or tap a box for details.</p>
-<p class="stamp">Updated <span id="upd">2026-12-02T06:58:14Z</span></p>
+<p class="stamp">Updated <span id="upd">2026-12-02T08:47:39Z</span></p>
 <div class="bar" id="legend">
 <span class="chip"><span class="sw done"></span>Done <b id="c-done">0</b></span>
 <span class="chip"><span class="sw wip"></span>In progress <b id="c-wip">0</b></span>
@@ -80,7 +80,7 @@ a{color:var(--accent)}
 <div id="tip" role="dialog" aria-live="polite"></div>
 <script>
 // ===== DATA: edit here. status: done|wip|queued|blocked. wip = work really underway; queued = not started. eta_utc: ISO UTC or null. =====
-const UPDATED = "2026-12-02T06:58:14Z";
+const UPDATED = "2026-12-02T08:47:39Z";
 const CATS = [
   {id:"clients", label:"Clients"},
   {id:"life", label:"Gateway lifecycle"},
@@ -144,7 +144,7 @@ const NODES = [
  {id:"k2363",label:"Self-seed skip (KB-2363)",cat:"core",status:"done",cards:["KB-2363"],summary:"A join should not dial its own address at the first step.",update:"Done: merged (a092fece4). Join now skips its own fingerprint at depth 0. Not yet running live; a batched restart is next. Mesh mode is off live, so effects are start-clean only.",eta_utc:null},
  {id:"k2361",label:"Signed own-address claim (KB-2361)",cat:"core",status:"queued",cards:["KB-2361"],summary:"Optional signed claim of a gateway's own address.",update:"Queued: design only, still open. Follows the KB-2157 decision.",eta_utc:null},
  {id:"k2347",label:"Leave handling follow-up (KB-2347)",cat:"core",status:"queued",cards:["KB-2347"],summary:"Follow-up on gateway bookkeeping when a client leaves.",update:"Queued; found while checking KB-2327: a gone client can linger in a gateway list for a few seconds. A test comes first. Mesh mode only, off live.",eta_utc:null},
- {id:"k2305",label:"Unsteady helper test (KB-2305)",cat:"core",status:"queued",cards:["KB-2305"],summary:"A test helper failed once in 18 runs.",update:"Queued; not started.",eta_utc:null},
+ {id:"k2305",label:"Unsteady helper test (KB-2305)",cat:"core",status:"done",cards:["KB-2305"],summary:"A test helper failed once in 18 runs.",update:"Done: merged; the helper now skips bad datagrams. Test-only.",eta_utc:null},
  {id:"k2149",label:"Mesh join follow-up (KB-2149)",cat:"core",status:"done",cards:["KB-2149"],summary:"Follow-up on link bookkeeping during joins.",update:"Done: merged after a separate check; start check after the 2026-11-30 07:02 UTC restart clean on all four gateways.",eta_utc:null},
  {id:"k2285",label:"Join check follow-up (KB-2285)",cat:"core",status:"queued",cards:["KB-2285"],summary:"Small follow-up from the join check.",update:"Queued; a test comes first.",eta_utc:null},
  {id:"k2151",label:"Test gateway without memory store (KB-2151)",cat:"core",status:"queued",cards:["KB-2151"],summary:"A supported way to run test gateways with the memory store switched off.",update:"Queued; not started.",eta_utc:null},
@@ -158,7 +158,7 @@ const NODES = [
  {id:"k2113",label:"Per-gateway trust simulation (KB-2113)",cat:"core",status:"done",cards:["KB-2113"],summary:"Simulate each gateway trusting only a few keys of its own.",update:"measured, independently checked and merged; target not met (follow-up study queued).",eta_utc:null},
  {id:"k2121",label:"More admission options (KB-2121)",cat:"core",status:"done",cards:["KB-2121"],summary:"More admission options (simulation).",update:"Done, result: FAIL. Simulation only (option evidence): no admission option met the target. An independent check reproduced the numbers. The join ceiling applies to the model’s start-up rule only, not to real gateways. Merged. Follow-up KB-2123; owner decision pending (KB-2099).",eta_utc:null},
  {id:"k2123",label:"Further admission study (KB-2123)",cat:"core",status:"done",cards:["KB-2123"],summary:"Simulation of boot, dialer and mutual-pin levers. Done: option evidence, not policy; merged. Closest-to-real boot (seed4): 8/9 FAIL. Pin8 boot: 9/9 PASS. Dialer-side alone: 0/9. Mutual pins alone: 3/9. Dialer plus mutual pins: 9/9 PASS, victim arm 6/6.",update:"Caveat: levers assume a roster repair step that real mesh mode does not run, so they are options for the KB-2099 admission decision, which stays the user's.",eta_utc:null},
- {id:"k2125",label:"Announcement follow-up (KB-2125)",cat:"core",status:"queued",cards:["KB-2125"],summary:"Small follow-up to the gateway announcement step (KB-2097).",update:"Queued: small follow-up after the related change merges.",eta_utc:null},
+ {id:"k2125",label:"Announcement follow-up (KB-2125)",cat:"core",status:"done",cards:["KB-2125"],summary:"Small follow-up to the gateway announcement step (KB-2097).",update:"Done: per-signer cap on seen announcements; apply cost fell from about 225 us to 22 us. Merge held on KB-2275.",eta_utc:null},
  {id:"k2153",label:"Test start under load (KB-2153)",cat:"core",status:"queued",cards:["KB-2153"],summary:"A test of interrupting a test start fails now and then under heavy load.",update:"Queued; fix not done. The swallowed signal is reproduced: an independent check got it 5 of 5 in a short window during start, while the control delivered 5 of 5. Round 6 recorded 1 swallowed signal in 440 live sends. Delay or loss causes of the other cases are still open.",eta_utc:null},
  {id:"k2127",label:"Unsteady security test (KB-2127)",cat:"core",status:"done",cards:["KB-2127"],summary:"A security test does not give a steady result.",update:"Done: merged; the live restart check was clean (0 warnings on all four gateways). Test-only change.",eta_utc:null},
  {id:"k2135",label:"Edge-case hardening (KB-2135)",cat:"core",status:"done",cards:["KB-2135"],summary:"Hardening of an edge case found by an independent check.",update:"Done: merged; the live restart check was clean (0 warnings on all four gateways).",eta_utc:null},
@@ -172,10 +172,10 @@ const NODES = [
  {id:"k2315",label:"Mesh follow-up check (KB-2315)",cat:"core",status:"wip",cards:["KB-2315"],summary:"A follow-up check found by reading code.",update:"Live; closing held: the latest start check (restart 17:07 UTC) had warnings on 3 of 4 gateways, 0 errors.",eta_utc:null},
  {id:"k2317",label:"Log message follow-up (KB-2317)",cat:"core",status:"queued",cards:["KB-2317"],summary:"Clearer log messages during a version upgrade.",update:"Queued; not started.",eta_utc:null},
  {id:"k2319",label:"Mesh hardening step (KB-2319)",cat:"core",status:"queued",cards:["KB-2319"],summary:"Further hardening step after the earlier follow-up.",update:"Queued; not started.",eta_utc:null},
- {id:"k2321",label:"Unsteady join test (KB-2321)",cat:"core",status:"queued",cards:["KB-2321"],summary:"A test failed because of a fault in its helper.",update:"Queued; not started.",eta_utc:null},
+ {id:"k2321",label:"Unsteady join test (KB-2321)",cat:"core",status:"done",cards:["KB-2321"],summary:"A test failed because of a fault in its helper.",update:"Done: fixed with KB-2305 (same helper). Test-only.",eta_utc:null},
  {id:"k2139",label:"Fresh-join follow-ups (KB-2139)",cat:"core",status:"done",cards:["KB-2139"],summary:"Follow-up items after the fresh-join fix.",update:"Done: merged; start check clean (start only, mesh mode off live). Unrun checks moved to KB-2313.",eta_utc:null},
  {id:"k2141",label:"Flaky tests (KB-2141)",cat:"core",status:"done",cards:["KB-2141"],summary:"A test fails now and then under heavy load but passes alone.",update:"Done: merged; the live restart check was clean (0 warnings on all four gateways). Test-only change.",eta_utc:null},
- {id:"k2129",label:"Busy storage test (KB-2129)",cat:"core",status:"queued",cards:["KB-2129"],summary:"An intermittent test about a busy storage service (round R2a area).",update:"Queued; cause not established.",eta_utc:null},
+ {id:"k2129",label:"Busy storage test (KB-2129)",cat:"core",status:"done",cards:["KB-2129"],summary:"An intermittent test about a busy storage service (round R2a area).",update:"Done: test made deterministic; passed 30/30 under load (main 29/30). Test-only.",eta_utc:null},
  {id:"k2131",label:"Discovery hardening (KB-2131)",cat:"core",status:"wip",cards:["KB-2131"],summary:"Hardening of gateway discovery.",update:"Verified, merged and live on the four gateways since 17:44 UTC on 2026-11-28; all gateway pairs reconnected. Quiet recount: no regression signal. A timing test comparison (16 pairs) showed no difference (low power). The card stays open on its own checks.",eta_utc:null},
  {id:"k2157",label:"Discovery follow-up (KB-2157)",cat:"core",status:"done",cards:["KB-2157"],summary:"Follow-up hardening of gateway discovery, found during the KB-2131 check.",update:"Done: decided to accept and document. A redirect address is only a reachability hint; every consumer re-proves identity itself. An optional signed claim is filed as KB-2361. Details withheld here.",eta_utc:null},
  {id:"k2159",label:"Discovery follow-up (KB-2159)",cat:"core",status:"done",cards:["KB-2159"],summary:"Follow-up robustness work on gateway discovery, found during the KB-2131 check.",update:"Done: merged (630caa6f2). A redirect entry that points at the gateway itself is now skipped in both join loops. Mesh mode only, off live; not yet running live, a batched gateway restart is next.",eta_utc:null},
