@@ -63,7 +63,7 @@ a{color:var(--accent)}
 <main>
 <h1>Harmonia Mesh Gateways</h1>
 <p class="sub">Gateways link into a mesh, public or private, instead of a fixed fleet. Hover or tap a box for details.</p>
-<p class="stamp">Updated <span id="upd">2026-12-01T23:17:45Z</span></p>
+<p class="stamp">Updated <span id="upd">2026-12-02T01:26:40Z</span></p>
 <div class="bar" id="legend">
 <span class="chip"><span class="sw done"></span>Done <b id="c-done">0</b></span>
 <span class="chip"><span class="sw wip"></span>In progress <b id="c-wip">0</b></span>
@@ -80,7 +80,7 @@ a{color:var(--accent)}
 <div id="tip" role="dialog" aria-live="polite"></div>
 <script>
 // ===== DATA: edit here. status: done|wip|queued|blocked. wip = work really underway; queued = not started. eta_utc: ISO UTC or null. =====
-const UPDATED = "2026-12-01T23:17:45Z";
+const UPDATED = "2026-12-02T01:26:40Z";
 const CATS = [
   {id:"clients", label:"Clients"},
   {id:"life", label:"Gateway lifecycle"},
@@ -150,7 +150,8 @@ const NODES = [
  {id:"k2151",label:"Test gateway without memory store (KB-2151)",cat:"core",status:"queued",cards:["KB-2151"],summary:"A supported way to run test gateways with the memory store switched off.",update:"Queued; not started.",eta_utc:null},
  {id:"k2103",label:"Gateway link listener hardening (KB-2103)",cat:"core",status:"done",cards:["KB-2103"],summary:"Hardening step for the gateway link listener.",update:"Done: merged with KB-2093 (0659385f3) and live since the 15:52 UTC restart on 2026-11-27; mesh mode only, off live.",eta_utc:null},
  {id:"k2105",label:"Interim announce tightening (KB-2105)",cat:"core",status:"done",cards:["KB-2105"],summary:"Interim hardening of the old announce path before R4.",update:"Done: already covered by an earlier announcement change, shown by test; start check after the 2026-11-30 07:02 UTC restart clean on all four gateways.",eta_utc:null},
- {id:"k2107",label:"Link record hardening (KB-2107)",cat:"core",status:"queued",cards:["KB-2107"],summary:"Hardening step for gateway links.",update:"Filed; R4 prerequisite.",eta_utc:null},
+ {id:"k2107",label:"Link record hardening (KB-2107)",cat:"core",status:"done",cards:["KB-2107"],summary:"Hardening step for gateway links.",update:"Done: merged to main (79a096a90). Gateway links count only when both ends confirm; mesh mode only. Live restart grade pending.",eta_utc:null},
+ {id:"k2365",label:"Mesh-off link follow-up (KB-2365)",cat:"core",status:"blocked",cards:["KB-2365"],summary:"Bring the link confirmation rule to the mesh-off path.",update:"Blocked on cutover: mesh-off path adopts bilateral edges at cutover.",eta_utc:null},
  {id:"k2109",label:"Periodic re-announce (KB-2109)",cat:"core",status:"queued",cards:["KB-2109"],summary:"Gateways re-announce their own links on a timer.",update:"Filed; R4 prerequisite.",eta_utc:null},
  {id:"k2111",label:"Simulation score update (KB-2111)",cat:"core",status:"done",cards:["KB-2111"],summary:"Update to the R0.2 simulation score.",update:"measured, independently checked and merged; target not met (follow-up study queued).",eta_utc:null},
  {id:"k2113",label:"Per-gateway trust simulation (KB-2113)",cat:"core",status:"done",cards:["KB-2113"],summary:"Simulate each gateway trusting only a few keys of its own.",update:"measured, independently checked and merged; target not met (follow-up study queued).",eta_utc:null},
@@ -165,7 +166,7 @@ const NODES = [
  {id:"k2219",label:"Follow-up check (KB-2219)",cat:"core",status:"queued",cards:["KB-2219"],summary:"Follow-up check from KB-2135.",update:"Queued; test comes first.",eta_utc:null},
  {id:"k2223",label:"Stronger link tests (KB-2223)",cat:"core",status:"queued",cards:["KB-2223"],summary:"Make two gateway link tests stricter.",update:"Queued; not started.",eta_utc:null},
  {id:"k2225",label:"Test isolation (KB-2225)",cat:"core",status:"queued",cards:["KB-2225"],summary:"Move the remaining network tests to an isolated setup.",update:"Queued; not started.",eta_utc:null},
- {id:"k2137",label:"Test gaps (KB-2137)",cat:"core",status:"queued",cards:["KB-2137"],summary:"Close test gaps found by independent checks.",update:"Queued; not started.",eta_utc:null},
+ {id:"k2137",label:"Test gaps (KB-2137)",cat:"core",status:"done",cards:["KB-2137"],summary:"Close test gaps found by independent checks.",update:"Done: merged to main (03ed31519). Signatures with an unordered key are refused, a new signer's own frame is not charged, legacy expired signed state is purged, a seed file with only self means no seeds.",eta_utc:null},
  {id:"k2313",label:"Unrun join checks (KB-2313)",cat:"core",status:"queued",cards:["KB-2313"],summary:"Checks left over from the fresh-join follow-ups.",update:"Queued; not started.",eta_utc:null},
  {id:"k2315",label:"Mesh follow-up check (KB-2315)",cat:"core",status:"wip",cards:["KB-2315"],summary:"A follow-up check found by reading code.",update:"Live; closing held: the latest start check (restart 17:07 UTC) had warnings on 3 of 4 gateways, 0 errors.",eta_utc:null},
  {id:"k2317",label:"Log message follow-up (KB-2317)",cat:"core",status:"queued",cards:["KB-2317"],summary:"Clearer log messages during a version upgrade.",update:"Queued; not started.",eta_utc:null},
