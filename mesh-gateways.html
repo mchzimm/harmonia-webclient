@@ -63,7 +63,7 @@ a{color:var(--accent)}
 <main>
 <h1>Harmonia Mesh Gateways</h1>
 <p class="sub">Gateways link into a mesh, public or private, instead of a fixed fleet. Hover or tap a box for details.</p>
-<p class="stamp">Updated <span id="upd">2026-12-02T14:02:10Z</span></p>
+<p class="stamp">Updated <span id="upd">2026-12-02T16:49:02Z</span></p>
 <div class="bar" id="legend">
 <span class="chip"><span class="sw done"></span>Done <b id="c-done">0</b></span>
 <span class="chip"><span class="sw wip"></span>In progress <b id="c-wip">0</b></span>
@@ -80,7 +80,7 @@ a{color:var(--accent)}
 <div id="tip" role="dialog" aria-live="polite"></div>
 <script>
 // ===== DATA: edit here. status: done|wip|queued|blocked. wip = work really underway; queued = not started. eta_utc: ISO UTC or null. =====
-const UPDATED = "2026-12-02T14:02:10Z";
+const UPDATED = "2026-12-02T16:49:02Z";
 const CATS = [
   {id:"clients", label:"Clients"},
   {id:"life", label:"Gateway lifecycle"},
@@ -170,7 +170,7 @@ const NODES = [
  {id:"k2137",label:"Test gaps (KB-2137)",cat:"core",status:"done",cards:["KB-2137"],summary:"Close test gaps found by independent checks.",update:"Done: merged to main (03ed31519). Signatures with an unordered key are refused, a new signer's own frame is not charged, legacy expired signed state is purged, a seed file with only self means no seeds.",eta_utc:null},
  {id:"k2313",label:"Unrun join checks (KB-2313)",cat:"core",status:"queued",cards:["KB-2313"],summary:"Checks left over from the fresh-join follow-ups.",update:"Queued; not started.",eta_utc:null},
  {id:"k2315",label:"Mesh follow-up check (KB-2315)",cat:"core",status:"wip",cards:["KB-2315"],summary:"A follow-up check found by reading code.",update:"Live; closing held: the latest start check (restart 17:07 UTC) had warnings on 3 of 4 gateways, 0 errors.",eta_utc:null},
- {id:"k2367",label:"Log follow-up, second part (KB-2367)",cat:"core",status:"blocked",cards:["KB-2367"],summary:"Second part of the log message follow-up, split off as a hardening card.",update:"Blocked: an open question must be answered first. Details withheld here.",eta_utc:null},
+ {id:"k2367",label:"Log follow-up, second part (KB-2367)",cat:"core",status:"done",cards:["KB-2367"],summary:"Second part of the log message follow-up, split off as a hardening card.",update:"Done: identity update rule hardened; two independent guards. Merged, held on the start gate (KB-2275); not yet running live.",eta_utc:null},
  {id:"k2369",label:"Test gap follow-up (KB-2369)",cat:"core",status:"queued",cards:["KB-2369"],summary:"A gap in test coverage found while closing KB-2317.",update:"Queued; not started.",eta_utc:null},
  {id:"k2317",label:"Log message follow-up (KB-2317)",cat:"core",status:"done",cards:["KB-2317"],summary:"Clearer log messages during a version upgrade.",update:"Done (first part): log wording for old-version rows is now accurate; level and decisions unchanged. Merged; held on KB-2275. The second part is filed as KB-2367.",eta_utc:null},
  {id:"k2319",label:"Mesh hardening step (KB-2319)",cat:"core",status:"queued",cards:["KB-2319"],summary:"Further hardening step after the earlier follow-up.",update:"Queued; not started.",eta_utc:null},
@@ -196,7 +196,8 @@ const NODES = [
  {id:"k2371",label:"Join epoch call sites (KB-2371)",cat:"core",status:"done",cards:["KB-2371"],summary:"Pin the four places where a join checks the leave epoch.",update:"Done, tests only: all four sites were already correct, no product change. Server lib 2955 pass, 0 fail, 11 ignored.",eta_utc:null},
  {id:"k2373",label:"Tunnel retry vs stop (KB-2373)",cat:"core",status:"blocked",cards:["KB-2373"],summary:"What a tunnel retry child should do when the start is told to stop.",update:"Blocked on a ruling; deferred from KB-2179. Mesh mode only, off live.",eta_utc:null},
  {id:"k2375",label:"Own address marker (KB-2375)",cat:"core",status:"blocked",cards:["KB-2375"],summary:"Mark which process owns the published own address.",update:"Blocked on a design choice; deferred from KB-2179.",eta_utc:null},
- {id:"k2377",label:"Mesh residual races (KB-2377)",cat:"core",status:"queued",cards:["KB-2377"],summary:"Small leftover race windows found while closing KB-2371.",update:"Queued; low priority, not started. Mesh mode only, off live.",eta_utc:null},
+ {id:"k2377",label:"Mesh residual races (KB-2377)",cat:"core",status:"done",cards:["KB-2377"],summary:"Small leftover race windows found while closing KB-2371.",update:"Done: leave and refused-join races closed; a narrow residual is accepted. Merged, held on KB-2275. Mesh mode only, off live.",eta_utc:null},
+ {id:"k2379",label:"Participant row freshness (KB-2379)",cat:"core",status:"queued",cards:["KB-2379"],summary:"A freshness gap found while closing KB-2367.",update:"Queued; not started.",eta_utc:null},
  {id:"k2227",label:"Tunnel start test under load (KB-2227)",cat:"core",status:"queued",cards:["KB-2227"],summary:"A server test fails under heavy load.",update:"Queued; not started.",eta_utc:null},
  {id:"k2181",label:"First-start log line (KB-2181)",cat:"core",status:"queued",cards:["KB-2181"],summary:"A first start of a test gateway logs one info line about a missing file.",update:"Queued: confirm this is normal on a first start and stop reporting it as a failure.",eta_utc:null},
  {id:"k2183",label:"Tunnel start follow-up (KB-2183)",cat:"core",status:"wip",cards:["KB-2183"],summary:"Follow-up from the tunnel start check.",update:"Merged and live. Stays open: latest start check (restart 17:07 UTC) failed with warnings, 0 errors; one recovery path is not yet shown live.",eta_utc:null},
