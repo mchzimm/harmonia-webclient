@@ -63,7 +63,7 @@ a{color:var(--accent)}
 <main>
 <h1>Harmonia Mesh Gateways</h1>
 <p class="sub">Gateways link into a mesh, public or private, instead of a fixed fleet. Hover or tap a box for details.</p>
-<p class="stamp">Updated <span id="upd">2026-12-02T08:47:39Z</span></p>
+<p class="stamp">Updated <span id="upd">2026-12-02T10:18:51Z</span></p>
 <div class="bar" id="legend">
 <span class="chip"><span class="sw done"></span>Done <b id="c-done">0</b></span>
 <span class="chip"><span class="sw wip"></span>In progress <b id="c-wip">0</b></span>
@@ -80,7 +80,7 @@ a{color:var(--accent)}
 <div id="tip" role="dialog" aria-live="polite"></div>
 <script>
 // ===== DATA: edit here. status: done|wip|queued|blocked. wip = work really underway; queued = not started. eta_utc: ISO UTC or null. =====
-const UPDATED = "2026-12-02T08:47:39Z";
+const UPDATED = "2026-12-02T10:18:51Z";
 const CATS = [
   {id:"clients", label:"Clients"},
   {id:"life", label:"Gateway lifecycle"},
@@ -146,7 +146,7 @@ const NODES = [
  {id:"k2347",label:"Leave handling follow-up (KB-2347)",cat:"core",status:"queued",cards:["KB-2347"],summary:"Follow-up on gateway bookkeeping when a client leaves.",update:"Queued; found while checking KB-2327: a gone client can linger in a gateway list for a few seconds. A test comes first. Mesh mode only, off live.",eta_utc:null},
  {id:"k2305",label:"Unsteady helper test (KB-2305)",cat:"core",status:"done",cards:["KB-2305"],summary:"A test helper failed once in 18 runs.",update:"Done: merged; the helper now skips bad datagrams. Test-only.",eta_utc:null},
  {id:"k2149",label:"Mesh join follow-up (KB-2149)",cat:"core",status:"done",cards:["KB-2149"],summary:"Follow-up on link bookkeeping during joins.",update:"Done: merged after a separate check; start check after the 2026-11-30 07:02 UTC restart clean on all four gateways.",eta_utc:null},
- {id:"k2285",label:"Join check follow-up (KB-2285)",cat:"core",status:"queued",cards:["KB-2285"],summary:"Small follow-up from the join check.",update:"Queued; a test comes first.",eta_utc:null},
+ {id:"k2285",label:"Join check follow-up (KB-2285)",cat:"core",status:"done",cards:["KB-2285"],summary:"Small follow-up from the join check.",update:"Done: a real bug fixed; a snapshot owed to a re-joined peer could be dropped, now taken inside the lock. Merged; held on KB-2275 (not yet restart-graded).",eta_utc:null},
  {id:"k2151",label:"Test gateway without memory store (KB-2151)",cat:"core",status:"queued",cards:["KB-2151"],summary:"A supported way to run test gateways with the memory store switched off.",update:"Queued; not started.",eta_utc:null},
  {id:"k2103",label:"Gateway link listener hardening (KB-2103)",cat:"core",status:"done",cards:["KB-2103"],summary:"Hardening step for the gateway link listener.",update:"Done: merged with KB-2093 (0659385f3) and live since the 15:52 UTC restart on 2026-11-27; mesh mode only, off live.",eta_utc:null},
  {id:"k2105",label:"Interim announce tightening (KB-2105)",cat:"core",status:"done",cards:["KB-2105"],summary:"Interim hardening of the old announce path before R4.",update:"Done: already covered by an earlier announcement change, shown by test; start check after the 2026-11-30 07:02 UTC restart clean on all four gateways.",eta_utc:null},
@@ -170,7 +170,9 @@ const NODES = [
  {id:"k2137",label:"Test gaps (KB-2137)",cat:"core",status:"done",cards:["KB-2137"],summary:"Close test gaps found by independent checks.",update:"Done: merged to main (03ed31519). Signatures with an unordered key are refused, a new signer's own frame is not charged, legacy expired signed state is purged, a seed file with only self means no seeds.",eta_utc:null},
  {id:"k2313",label:"Unrun join checks (KB-2313)",cat:"core",status:"queued",cards:["KB-2313"],summary:"Checks left over from the fresh-join follow-ups.",update:"Queued; not started.",eta_utc:null},
  {id:"k2315",label:"Mesh follow-up check (KB-2315)",cat:"core",status:"wip",cards:["KB-2315"],summary:"A follow-up check found by reading code.",update:"Live; closing held: the latest start check (restart 17:07 UTC) had warnings on 3 of 4 gateways, 0 errors.",eta_utc:null},
- {id:"k2317",label:"Log message follow-up (KB-2317)",cat:"core",status:"queued",cards:["KB-2317"],summary:"Clearer log messages during a version upgrade.",update:"Queued; not started.",eta_utc:null},
+ {id:"k2367",label:"Log follow-up, second part (KB-2367)",cat:"core",status:"blocked",cards:["KB-2367"],summary:"Second part of the log message follow-up, split off as a hardening card.",update:"Blocked: an open question must be answered first. Details withheld here.",eta_utc:null},
+ {id:"k2369",label:"Test gap follow-up (KB-2369)",cat:"core",status:"queued",cards:["KB-2369"],summary:"A gap in test coverage found while closing KB-2317.",update:"Queued; not started.",eta_utc:null},
+ {id:"k2317",label:"Log message follow-up (KB-2317)",cat:"core",status:"done",cards:["KB-2317"],summary:"Clearer log messages during a version upgrade.",update:"Done (first part): log wording for old-version rows is now accurate; level and decisions unchanged. Merged; held on KB-2275. The second part is filed as KB-2367.",eta_utc:null},
  {id:"k2319",label:"Mesh hardening step (KB-2319)",cat:"core",status:"queued",cards:["KB-2319"],summary:"Further hardening step after the earlier follow-up.",update:"Queued; not started.",eta_utc:null},
  {id:"k2321",label:"Unsteady join test (KB-2321)",cat:"core",status:"done",cards:["KB-2321"],summary:"A test failed because of a fault in its helper.",update:"Done: fixed with KB-2305 (same helper). Test-only.",eta_utc:null},
  {id:"k2139",label:"Fresh-join follow-ups (KB-2139)",cat:"core",status:"done",cards:["KB-2139"],summary:"Follow-up items after the fresh-join fix.",update:"Done: merged; start check clean (start only, mesh mode off live). Unrun checks moved to KB-2313.",eta_utc:null},
@@ -197,7 +199,7 @@ const NODES = [
  {id:"k2275",label:"Tunnel start diagnostics (KB-2275)",cat:"core",status:"blocked",cards:["KB-2275"],summary:"Record more detail when a tunnel start attempt fails.",update:"Blocked: preparation merged after a separate check. Finding the cause still needs your upgrade decision. Cause unverified.",eta_utc:null},
  {id:"k2283",label:"Tunnel start speed fix (KB-2283)",cat:"core",status:"done",cards:["KB-2283"],summary:"A log step in the tunnel start is too slow on very long lines.",update:"Done: merged after a separate check; start check after the 2026-11-30 07:02 UTC restart clean on all four gateways.",eta_utc:null},
  {id:"k2279",label:"Long log line excerpt (KB-2279)",cat:"core",status:"done",cards:["KB-2279"],summary:"A diagnostic excerpt keeps only the end of a very long line.",update:"Done: merged after a separate check; start check after the 2026-11-30 07:02 UTC restart clean on all four gateways.",eta_utc:null},
- {id:"k2281",label:"Test scripts new setting (KB-2281)",cat:"core",status:"queued",cards:["KB-2281"],summary:"Two test start scripts need to accept a new setting.",update:"Queued; not started.",eta_utc:null},
+ {id:"k2281",label:"Test scripts new setting (KB-2281)",cat:"core",status:"done",cards:["KB-2281"],summary:"Two test start scripts need to accept a new setting.",update:"Done: both scripts accept it; suites 87/0 and 102/0. Scripts only.",eta_utc:null},
  {id:"k2293",label:"Unsteady server test (KB-2293)",cat:"core",status:"queued",cards:["KB-2293"],summary:"A server test failed under load during a separate check.",update:"Queued; cause not established.",eta_utc:null},
  {id:"k2295",label:"Unsteady message test (KB-2295)",cat:"core",status:"queued",cards:["KB-2295"],summary:"A message recovery test failed once in a full run under load, then passed alone 3 of 3.",update:"Queued; cause not established.",eta_utc:null},
  {id:"k2237",label:"Tunnel follow-up (KB-2237)",cat:"core",status:"queued",cards:["KB-2237"],summary:"Follow-up found in the KB-2183 check.",update:"Queued; not started.",eta_utc:null},
@@ -211,7 +213,7 @@ const NODES = [
  {id:"k2193",label:"Mesh link cap (KB-2193)",cat:"core",status:"queued",cards:["KB-2193"],summary:"Apply the cap of 3 links in mesh mode.",update:"Queued; mesh mode only.",eta_utc:null},
  {id:"k2195",label:"Ten-gateway test rig (KB-2195)",cat:"core",status:"queued",cards:["KB-2195"],summary:"A local test with ten gateways for the R4 measure.",update:"Queued; part of R4.",eta_utc:null},
  {id:"k2197",label:"Mesh roster test (KB-2197)",cat:"core",status:"queued",cards:["KB-2197"],summary:"A test for roster handling in mesh mode.",update:"Queued; part of R4.",eta_utc:null},
- {id:"k2199",label:"Admission step seam (KB-2199)",cat:"core",status:"queued",cards:["KB-2199"],summary:"A swappable admission step whose default behaves like today.",update:"Queued; adopts no new admission rule.",eta_utc:null},
+ {id:"k2199",label:"Admission step seam (KB-2199)",cat:"core",status:"done",cards:["KB-2199"],summary:"A swappable admission step whose default behaves like today.",update:"Done: merged; default identical to the old cap check, no new rule. Held on KB-2275 (not yet restart-graded).",eta_utc:null},
  {id:"k2169",label:"History sync efficiency (KB-2169)",cat:"core",status:"queued",cards:["KB-2169"],summary:"Fewer repeated history syncs between gateways.",update:"Queued; not started.",eta_utc:null},
  {id:"k2133",label:"Discovery code cleanup (KB-2133)",cat:"core",status:"queued",cards:["KB-2133"],summary:"Small cleanup in gateway discovery code.",update:"Queued; low priority.",eta_utc:null},
  {id:"r5",label:"Private request + approve (R5)",cat:"core",status:"queued",cards:["KB-1861"],summary:"Ask a private gateway to link; the target approves.",update:"KB-1861: queued in backlog; needs R4.",eta_utc:null},
