@@ -63,7 +63,7 @@ a{color:var(--accent)}
 <main>
 <h1>Harmonia Mesh Gateways</h1>
 <p class="sub">Gateways link into a mesh, public or private, instead of a fixed fleet. Hover or tap a box for details.</p>
-<p class="stamp">Updated <span id="upd">2026-12-02T01:26:40Z</span></p>
+<p class="stamp">Updated <span id="upd">2026-12-02T04:31:55Z</span></p>
 <div class="bar" id="legend">
 <span class="chip"><span class="sw done"></span>Done <b id="c-done">0</b></span>
 <span class="chip"><span class="sw wip"></span>In progress <b id="c-wip">0</b></span>
@@ -80,7 +80,7 @@ a{color:var(--accent)}
 <div id="tip" role="dialog" aria-live="polite"></div>
 <script>
 // ===== DATA: edit here. status: done|wip|queued|blocked. wip = work really underway; queued = not started. eta_utc: ISO UTC or null. =====
-const UPDATED = "2026-12-02T01:26:40Z";
+const UPDATED = "2026-12-02T04:31:55Z";
 const CATS = [
   {id:"clients", label:"Clients"},
   {id:"life", label:"Gateway lifecycle"},
@@ -123,7 +123,7 @@ const NODES = [
  {id:"k2093",label:"Warning-free scratch gateway start (KB-2093)",cat:"core",status:"done",cards:["KB-2093"],summary:"Test gateways need a supported isolated start that logs no errors or warnings.",update:"Done after a clean live start on 2026-11-29 (0 warnings, 0 errors). A measured idle test start of 1863 s logged 0 warnings and 0 errors; a control run did produce warnings and errors. The start outside mesh mode was not measured.",eta_utc:null},
  {id:"k2095",label:"Slow fresh join (KB-2095)",cat:"core",status:"done",cards:["KB-2095"],summary:"A fresh or restarted gateway takes too long to join the mesh.",update:"Done: merged to main. Join gate cut fresh join to 12-15 s (was 142-149 s; bound 60 s). Independent check passed; follow-ups in KB-2139. Only active when mesh mode is on.",eta_utc:null},
  {id:"r2bprobe",label:"R2b prerequisite probe",cat:"core",status:"done",cards:[],summary:"Checks needed before the cross-network leg can start.",update:"Done. The second machine needs the tunnel tool installed and a fresh checkout. The test gets its own launcher.",eta_utc:null},
- {id:"r4",label:"Public announce + discover (R4)",cat:"core",status:"wip",cards:["KB-1859"],summary:"Public gateways announce, find each other, cap links at 3.",update:"Admission rules are being measured; the choice needs an owner decision (KB-2099). Prerequisites: KB-2095 and KB-2097 are done; KB-2093 is done; KB-1855 (R2b) is still blocked on its speed run; KB-2099 is the owner decision. Others filed: KB-2105, KB-2107, KB-2109, KB-2111, KB-2113, KB-2143, KB-2149. R5 and R6 wait for R4. Sub-cards KB-2185 to KB-2199 are queued. Next: the KB-1855 speed run on quiet machines.",eta_utc:null},
+ {id:"r4",label:"Public announce + discover (R4)",cat:"core",status:"wip",cards:["KB-1859"],summary:"Public gateways announce, find each other, cap links at 3.",update:"Admission rules are being measured; the choice needs an owner decision (KB-2099). Prerequisites: KB-2095 and KB-2097 are done; KB-2093 is done; KB-1855 (R2b) is still blocked on its speed run; KB-2099 is the owner decision. Others filed: KB-2105, KB-2107, KB-2109, KB-2111, KB-2113, KB-2143, KB-2149. R5 and R6 wait for R4. KB-2185 and KB-2109 are done; sub-cards KB-2187 to KB-2199 are queued. Next: the KB-1855 speed run on quiet machines.",eta_utc:null},
  {id:"k2097",label:"Gateway announcement hardening (KB-2097)",cat:"core",status:"done",cards:["KB-2097"],summary:"Hardening step for gateway-to-gateway announcements.",update:"Done: merged to main. Independent check found test blind spots; they became backlog cards (KB-2137). Only active when mesh mode is on.",eta_utc:null},
  {id:"k2101",label:"Gateway link limits (KB-2101)",cat:"core",status:"done",cards:["KB-2101"],summary:"Hardening step for limits on gateway links.",update:"Done: merged (fde2de0ac) and live since the 15:52 UTC restart on 2026-11-27; mesh mode only, off live. Follow-ups listed in the progress doc.",eta_utc:null},
  {id:"k2115",label:"Forced-trigger scratch test (KB-2115)",cat:"core",status:"queued",cards:["KB-2115"],summary:"Scratch test that forces the start-up condition for round R2a.",update:"Queued. Whether it counts toward closing R2a is decided before any run.",eta_utc:null},
@@ -152,7 +152,8 @@ const NODES = [
  {id:"k2105",label:"Interim announce tightening (KB-2105)",cat:"core",status:"done",cards:["KB-2105"],summary:"Interim hardening of the old announce path before R4.",update:"Done: already covered by an earlier announcement change, shown by test; start check after the 2026-11-30 07:02 UTC restart clean on all four gateways.",eta_utc:null},
  {id:"k2107",label:"Link record hardening (KB-2107)",cat:"core",status:"done",cards:["KB-2107"],summary:"Hardening step for gateway links.",update:"Done: merged to main (79a096a90). Gateway links count only when both ends confirm; mesh mode only. Live restart grade pending.",eta_utc:null},
  {id:"k2365",label:"Mesh-off link follow-up (KB-2365)",cat:"core",status:"blocked",cards:["KB-2365"],summary:"Bring the link confirmation rule to the mesh-off path.",update:"Blocked on cutover: mesh-off path adopts bilateral edges at cutover.",eta_utc:null},
- {id:"k2109",label:"Periodic re-announce (KB-2109)",cat:"core",status:"queued",cards:["KB-2109"],summary:"Gateways re-announce their own links on a timer.",update:"Filed; R4 prerequisite.",eta_utc:null},
+ {id:"k2109",label:"Periodic re-announce (KB-2109)",cat:"core",status:"done",cards:["KB-2109"],summary:"Gateways re-announce their own links on a timer.",update:"Done: merged (5fd048847). Own signed links are re-announced every 60 s plus 0 to 15 s jitter; a claim lasts 225 s. Not yet live: the restart is held on the start gate (KB-2275); mesh mode off live.",eta_utc:null},
+ {id:"k1807",label:"Admit-token clarification (KB-1807)",cat:"core",status:"done",cards:["KB-1807"],summary:"Docs-only clarification of the gateway admit token, plus 3 reachability tests.",update:"Done: merged (82519b3fb). Comment-only change plus 3 tests pinning reachability. No behavior change.",eta_utc:null},
  {id:"k2111",label:"Simulation score update (KB-2111)",cat:"core",status:"done",cards:["KB-2111"],summary:"Update to the R0.2 simulation score.",update:"measured, independently checked and merged; target not met (follow-up study queued).",eta_utc:null},
  {id:"k2113",label:"Per-gateway trust simulation (KB-2113)",cat:"core",status:"done",cards:["KB-2113"],summary:"Simulate each gateway trusting only a few keys of its own.",update:"measured, independently checked and merged; target not met (follow-up study queued).",eta_utc:null},
  {id:"k2121",label:"More admission options (KB-2121)",cat:"core",status:"done",cards:["KB-2121"],summary:"More admission options (simulation).",update:"Done, result: FAIL. Simulation only (option evidence): no admission option met the target. An independent check reproduced the numbers. The join ceiling applies to the model’s start-up rule only, not to real gateways. Merged. Follow-up KB-2123; owner decision pending (KB-2099).",eta_utc:null},
@@ -203,7 +204,7 @@ const NODES = [
  {id:"k2257",label:"Test cleanup (KB-2257)",cat:"core",status:"queued",cards:["KB-2257"],summary:"Cleanup in some server tests.",update:"Queued; not started.",eta_utc:null},
  {id:"k2261",label:"Unsteady server test (KB-2261)",cat:"core",status:"queued",cards:["KB-2261"],summary:"A server test failed once in a full run.",update:"Queued; not started.",eta_utc:null},
  {id:"k2249",label:"Slow message sends (KB-2249)",cat:"core",status:"queued",cards:["KB-2249"],summary:"Occasional slow message sends on one gateway.",update:"Queued; cause not established.",eta_utc:null},
- {id:"k2185",label:"R4 safety step (KB-2185)",cat:"core",status:"queued",cards:["KB-2185"],summary:"Safety step needed before parts of round R4.",update:"Queued; comes first.",eta_utc:null},
+ {id:"k2185",label:"R4 safety step (KB-2185)",cat:"core",status:"done",cards:["KB-2185"],summary:"Mesh mode builds no public discovery client unless one is configured.",update:"Done: merged (de4031397). Mesh mode builds no public DHT client unless a bootstrap is set; loopback-bound. Mesh-off unchanged. Measured: mesh 630 passed, 0 failed, 4 ignored; server 3172/0/15; 0 build warnings. Not yet live: held on KB-2275.",eta_utc:null},
  {id:"k2187",label:"Gateway listing record (KB-2187)",cat:"core",status:"queued",cards:["KB-2187"],summary:"Public gateways publish and withdraw their listing.",update:"Queued; needs KB-2185.",eta_utc:null},
  {id:"k2189",label:"Public discovery loop (KB-2189)",cat:"core",status:"queued",cards:["KB-2189"],summary:"The running loop for public announce and discovery.",update:"Queued; needs KB-2187.",eta_utc:null},
  {id:"k2191",label:"Seed list reader (KB-2191)",cat:"core",status:"queued",cards:["KB-2191"],summary:"Read the list of first gateways to contact.",update:"Queued; part of R4.",eta_utc:null},
@@ -319,7 +320,7 @@ const EDGES = [
  ["launcher","g1779"],["trust","g1803"],["trust","g1805"],["trust","g1947"],["g1947","g1949"],["g1949","k2025"],["g1949","k2027"],["g1949","k2031"],["trust","g1793"],["history","g1809"],["peering","g1783"],
  ["tooling","ucut"],["r6","ucut"],["g1779","ucut"],["g1803","ucut"],["g1805","ucut"],["g1947","ucut"],["g1949","ucut"],["k1927","ucut"],["k1929","ucut"],["k2015","ucut"],["k2017","ucut"],["k2011","k2009"],["k2009","ucut"],["k1929","d1843"],["g1793","ucut"],["g1809","ucut"],["g1783","ucut"],
  ["presence","k2073"],["k2073","k2051"],["carrier","k2079"],["k2079","k2051"],["k2079","k2081"],["g1947","k2029"],["d1903","k2033"],["k2073","ucut"],["k2079","ucut"],["k2051","ucut"],
- ["k2185","k2187"],["k2187","k2189"],["k2189","r4"],["k2191","r4"],["k2193","r4"],["k2195","r4"],["k2197","r4"],["k2199","r4"],["g1809","k2207"],["g1809","k2209"],["g1809","k2211"],["tooling","k2205"],["k2201","ucut"],["k2203","ucut"],["k2205","ucut"],["k2207","ucut"],["k2209","ucut"],
+ ["k2185","k2187"],["k1807","r4"],["k2187","k2189"],["k2189","r4"],["k2191","r4"],["k2193","r4"],["k2195","r4"],["k2197","r4"],["k2199","r4"],["g1809","k2207"],["g1809","k2209"],["g1809","k2211"],["tooling","k2205"],["k2201","ucut"],["k2203","ucut"],["k2205","ucut"],["k2207","ucut"],["k2209","ucut"],
  ["k2135","k2217"],["k2135","k2219"],["k2107","k2219"],["g1803","k2213"],["g1803","k2215"],["k2213","ucut"],
  ["k2161","k2173"],["k2127","k2223"],["k2141","k2223"],["k2127","k2225"],["k2175","k2227"],
  ["k2217","k2229"],["g1779","k2231"],["k2231","ucut"],["g1779","k2233"],["g1779","k2235"],["k2183","k2237"],["k2173","k2239"],["k2173","k2247"],["k2243","k2259"],["k2243","k2261"],["k2177","k2263"],["k2241","k2251"],["k2241","k2253"],["k2241","k2255"],
