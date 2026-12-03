@@ -63,7 +63,7 @@ a{color:var(--accent)}
 <main>
 <h1>Harmonia Mesh Gateways</h1>
 <p class="sub">Gateways link into a mesh, public or private, instead of a fixed fleet. Hover or tap a box for details.</p>
-<p class="stamp">Updated <span id="upd">2026-12-03T01:00:10Z</span></p>
+<p class="stamp">Updated <span id="upd">2026-12-03T03:46:36Z</span></p>
 <div class="bar" id="legend">
 <span class="chip"><span class="sw done"></span>Done <b id="c-done">0</b></span>
 <span class="chip"><span class="sw wip"></span>In progress <b id="c-wip">0</b></span>
@@ -80,7 +80,7 @@ a{color:var(--accent)}
 <div id="tip" role="dialog" aria-live="polite"></div>
 <script>
 // ===== DATA: edit here. status: done|wip|queued|blocked. wip = work really underway; queued = not started. eta_utc: ISO UTC or null. =====
-const UPDATED = "2026-12-03T01:00:10Z";
+const UPDATED = "2026-12-03T03:46:36Z";
 const CATS = [
   {id:"clients", label:"Clients"},
   {id:"life", label:"Gateway lifecycle"},
@@ -209,8 +209,9 @@ const NODES = [
  {id:"k2379",label:"Participant row freshness (KB-2379)",cat:"core",status:"queued",cards:["KB-2379"],summary:"A freshness gap found while closing KB-2367.",update:"Queued; not started.",eta_utc:null},
  {id:"k2383",label:"Identity row announcements (KB-2383)",cat:"clients",status:"done",cards:["KB-2383"],summary:"Identity row announcements hardened.",update:"Done: old unproven renamed rows are no longer announced or counted active. Merged, held on KB-2275.",eta_utc:null},
  {id:"k2387",label:"Identity row announcements, rest (KB-2387)",cat:"clients",status:"done",cards:["KB-2387"],summary:"Remaining announce sites hardened the same way.",update:"Done: the remaining announce sites are guarded. Merged, held on KB-2275.",eta_utc:null},
- {id:"k2381",label:"Shared message text (KB-2381)",cat:"clients",status:"queued",cards:["KB-2381"],summary:"Share one message constant between two code paths.",update:"Queued; low priority, not started.",eta_utc:null},
- {id:"k2385",label:"Test participant churn (KB-2385)",cat:"clients",status:"wip",cards:["KB-2385"],summary:"One test participant changes far more often than the others.",update:"Read-only investigation in progress.",eta_utc:null},
+ {id:"k2381",label:"Shared message text (KB-2381)",cat:"clients",status:"done",cards:["KB-2381"],summary:"Share one message constant between two code paths.",update:"Done: one shared constant now feeds the refusal and its matcher, with a tie test. Merged; held on KB-2275.",eta_utc:null},
+ {id:"k2385",label:"Test participant churn (KB-2385)",cat:"clients",status:"done",cards:["KB-2385"],summary:"One test participant changes far more often than the others.",update:"Done (investigation): about 86 changes per hour from one sender; the session-active field differs.",eta_utc:null},
+ {id:"k2407",label:"Participant churn fix (KB-2407)",cat:"clients",status:"done",cards:["KB-2407"],summary:"Two senders gave the same participant different session-active values.",update:"Done: both now stamp it alike; log lists changed field names. Merged; held on KB-2275. Live after the 03:07 UTC restart: churn 167 in the hour before, 2 in 26 min after; other fields still differ.",eta_utc:null},
  {id:"k2227",label:"Tunnel start test under load (KB-2227)",cat:"core",status:"queued",cards:["KB-2227"],summary:"A server test fails under heavy load.",update:"Queued; not started.",eta_utc:null},
  {id:"k2181",label:"First-start log line (KB-2181)",cat:"core",status:"queued",cards:["KB-2181"],summary:"A first start of a test gateway logs one info line about a missing file.",update:"Queued: confirm this is normal on a first start and stop reporting it as a failure.",eta_utc:null},
  {id:"k2183",label:"Tunnel start follow-up (KB-2183)",cat:"core",status:"wip",cards:["KB-2183"],summary:"Follow-up from the tunnel start check.",update:"Merged and live. Stays open: latest start check (restart 17:07 UTC) failed with warnings, 0 errors; one recovery path is not yet shown live.",eta_utc:null},
