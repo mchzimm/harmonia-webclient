@@ -63,7 +63,7 @@ a{color:var(--accent)}
 <main>
 <h1>Harmonia Mesh Gateways</h1>
 <p class="sub">Gateways link into a mesh, public or private, instead of a fixed fleet. Hover or tap a box for details.</p>
-<p class="stamp">Updated <span id="upd">2026-12-02T22:36:10Z</span></p>
+<p class="stamp">Updated <span id="upd">2026-12-03T01:00:10Z</span></p>
 <div class="bar" id="legend">
 <span class="chip"><span class="sw done"></span>Done <b id="c-done">0</b></span>
 <span class="chip"><span class="sw wip"></span>In progress <b id="c-wip">0</b></span>
@@ -80,7 +80,7 @@ a{color:var(--accent)}
 <div id="tip" role="dialog" aria-live="polite"></div>
 <script>
 // ===== DATA: edit here. status: done|wip|queued|blocked. wip = work really underway; queued = not started. eta_utc: ISO UTC or null. =====
-const UPDATED = "2026-12-02T22:36:10Z";
+const UPDATED = "2026-12-03T01:00:10Z";
 const CATS = [
   {id:"clients", label:"Clients"},
   {id:"life", label:"Gateway lifecycle"},
@@ -138,10 +138,11 @@ const NODES = [
  {id:"k2393",label:"Re-home frees old gateway (KB-2393)",cat:"core",status:"done",cards:["KB-2393"],summary:"A direct move to another gateway left the old one holding the client.",update:"Done: a direct re-home frees the old gateway; overlapping re-homes are taken one at a time. Merged; held on KB-2275. Mesh mode only, off live.",eta_utc:null},
  {id:"k2395",label:"Leave ordering gap (KB-2395)",cat:"core",status:"done",cards:["KB-2395"],summary:"A tiny gap during leave let a join skip the join lock.",update:"Done: leave ordering closes the gap. Merged; held on KB-2275. Mesh mode only, off live.",eta_utc:null},
  {id:"k2401",label:"Leave frees current home (KB-2401)",cat:"core",status:"done",cards:["KB-2401"],summary:"Leave could miss a home set by a join that landed just before.",update:"Done: leave now departs the current home under the state lock. Merged; held on KB-2275. Mesh mode only, off live.",eta_utc:null},
- {id:"k2391",label:"Departure order hardening (KB-2391)",cat:"core",status:"queued",cards:["KB-2391"],summary:"Hardening of the order in which departures are stamped.",update:"Queued; not reachable today.",eta_utc:null},
- {id:"k2397",label:"Second join path test (KB-2397)",cat:"core",status:"queued",cards:["KB-2397"],summary:"One join path has no test of its own.",update:"Queued; needs a test seam first.",eta_utc:null},
- {id:"k2399",label:"Relay fallback load flake (KB-2399)",cat:"core",status:"queued",cards:["KB-2399"],summary:"One relay fallback test failed once under heavy load.",update:"Queued; cause not established, passed 3 of 3 alone.",eta_utc:null},
- {id:"k2403",label:"Leave departure timeout (KB-2403)",cat:"core",status:"queued",cards:["KB-2403"],summary:"A stalled peer could stretch the leave hold.",update:"Queued; a test comes first.",eta_utc:null},
+ {id:"k2391",label:"Departure order hardening (KB-2391)",cat:"core",status:"done",cards:["KB-2391"],summary:"Hardening of the order in which departures are stamped.",update:"Done: the card said unreachable, but web-socket client joins do reach it. Mark now minted before the handshake task. Merged; held on KB-2275. Mesh mode only, off live.",eta_utc:null},
+ {id:"k2397",label:"Second join path test (KB-2397)",cat:"core",status:"done",cards:["KB-2397"],summary:"One join path has no test of its own.",update:"Done: test-only; the guard can only be tested through a test seam. Merged.",eta_utc:null},
+ {id:"k2399",label:"Relay fallback load flake (KB-2399)",cat:"core",status:"done",cards:["KB-2399"],summary:"One relay fallback test failed once under heavy load.",update:"Done: not reproduced, 17 of 17 passed under load. Cause inferred (fixed lookup timeouts), not shown. Follow-up KB-2405.",eta_utc:null},
+ {id:"k2405",label:"Relay lookup bound (KB-2405)",cat:"core",status:"queued",cards:["KB-2405"],summary:"The relay lookup has no overall bound and drops silently.",update:"Queued; needs a repro seam first.",eta_utc:null},
+ {id:"k2403",label:"Leave departure timeout (KB-2403)",cat:"core",status:"done",cards:["KB-2403"],summary:"A stalled peer could stretch the leave hold.",update:"Done: leave departure now bounded by a 6 s timeout; hardening only. Merged; held on KB-2275.",eta_utc:null},
  {id:"k2301",label:"Leave timing follow-up (KB-2301)",cat:"core",status:"wip",cards:["KB-2301"],summary:"Rare timing case around a gateway leaving the mesh.",update:"Live; closing held: the latest start check (restart 17:07 UTC) had warnings on 3 of 4 gateways, 0 errors.",eta_utc:null},
  {id:"k2303",label:"Leave notice follow-up (KB-2303)",cat:"core",status:"wip",cards:["KB-2303"],summary:"Rare timing case in notices after a gateway leaves the mesh.",update:"Live; closing held: the latest start check (restart 17:07 UTC) had warnings on 3 of 4 gateways, 0 errors.",eta_utc:null},
  {id:"k2325",label:"Gateway leave follow-up (KB-2325)",cat:"core",status:"wip",cards:["KB-2325"],summary:"Follow-up on gateway leave handling.",update:"Live; closing held: the latest start check (restart 17:07 UTC) had warnings on 3 of 4 gateways, 0 errors.",eta_utc:null},
@@ -209,7 +210,7 @@ const NODES = [
  {id:"k2383",label:"Identity row announcements (KB-2383)",cat:"clients",status:"done",cards:["KB-2383"],summary:"Identity row announcements hardened.",update:"Done: old unproven renamed rows are no longer announced or counted active. Merged, held on KB-2275.",eta_utc:null},
  {id:"k2387",label:"Identity row announcements, rest (KB-2387)",cat:"clients",status:"done",cards:["KB-2387"],summary:"Remaining announce sites hardened the same way.",update:"Done: the remaining announce sites are guarded. Merged, held on KB-2275.",eta_utc:null},
  {id:"k2381",label:"Shared message text (KB-2381)",cat:"clients",status:"queued",cards:["KB-2381"],summary:"Share one message constant between two code paths.",update:"Queued; low priority, not started.",eta_utc:null},
- {id:"k2385",label:"Test participant churn (KB-2385)",cat:"clients",status:"queued",cards:["KB-2385"],summary:"One test participant changes far more often than the others.",update:"Queued; investigation, not started.",eta_utc:null},
+ {id:"k2385",label:"Test participant churn (KB-2385)",cat:"clients",status:"wip",cards:["KB-2385"],summary:"One test participant changes far more often than the others.",update:"Read-only investigation in progress.",eta_utc:null},
  {id:"k2227",label:"Tunnel start test under load (KB-2227)",cat:"core",status:"queued",cards:["KB-2227"],summary:"A server test fails under heavy load.",update:"Queued; not started.",eta_utc:null},
  {id:"k2181",label:"First-start log line (KB-2181)",cat:"core",status:"queued",cards:["KB-2181"],summary:"A first start of a test gateway logs one info line about a missing file.",update:"Queued: confirm this is normal on a first start and stop reporting it as a failure.",eta_utc:null},
  {id:"k2183",label:"Tunnel start follow-up (KB-2183)",cat:"core",status:"wip",cards:["KB-2183"],summary:"Follow-up from the tunnel start check.",update:"Merged and live. Stays open: latest start check (restart 17:07 UTC) failed with warnings, 0 errors; one recovery path is not yet shown live.",eta_utc:null},
